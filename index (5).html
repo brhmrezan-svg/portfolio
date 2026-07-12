@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İbrahim Rezan — Mühendislik Portfolyosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05070B;
+    --panel:#08111F;
+    --gold:#C8A56A;
+    --ivory:#F2EBDD;
+    --muted:#9AA3AF;
+    --line: rgba(242,235,221,0.08);
+    --ease: cubic-bezier(0.25,1,0.5,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ivory);
+    font-family:'Manrope',sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:var(--bg);}
+  h1,h2,h3,h4{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    color:var(--ivory);
+    letter-spacing:0.01em;
+  }
+  .container{max-width:1180px;margin:0 auto;padding:0 48px;}
+  a{color:inherit;text-decoration:none;}
+
+  .eyebrow{
+    font-family:'Manrope',sans-serif;font-size:0.72rem;letter-spacing:0.28em;
+    text-transform:uppercase;color:var(--gold);font-weight:600;
+    display:inline-block;margin-bottom:22px;
+  }
+
+  /* ===== REVEAL ===== */
+  .reveal{
+    opacity:0;transform:translateY(24px);
+    transition:opacity 1.1s var(--ease), transform 1.1s var(--ease);
+  }
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ===== NAVBAR ===== */
+  /* === HEADER === */
+  .site-header{
+    position:fixed;top:0;left:0;width:100%;z-index:1000;height:80px;
+    background:rgba(5,7,11,0.95);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-container{
+    max-width:1180px;margin:0 auto;padding:0 48px;height:100%;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand-logo-area{
+    display:flex;align-items:center;gap:14px;text-decoration:none;
+    transition:opacity 0.2s ease;
+  }
+  .brand-logo-area:hover{opacity:0.88;}
+  .logo-svg{width:46px;height:46px;display:block;}
+  .logo-text-wrapper{display:flex;flex-direction:column;justify-content:center;}
+  .brand-name{
+    font-family:'Cinzel',serif;font-size:19px;font-weight:700;
+    color:var(--ivory);letter-spacing:2px;line-height:1.1;
+  }
+  .brand-name span{color:var(--gold);}
+  .brand-tagline{
+    font-family:'Cinzel',serif;font-size:8.5px;font-weight:500;
+    color:var(--gold);letter-spacing:4px;margin-top:3px;text-transform:uppercase;
+  }
+  .navigation-menu{display:flex;align-items:center;gap:36px;}
+  .nav-links{display:flex;align-items:center;gap:30px;list-style:none;}
+  .nav-links a{
+    font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;
+    transition:color 0.4s var(--ease);
+    position:relative;padding-bottom:6px;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+    background:var(--gold);transition:width 0.3s var(--ease);
+  }
+  .nav-links a:hover{color:var(--ivory);}
+  .nav-links a:hover::after{width:100%;}
+  .language-switcher{
+    display:flex;align-items:center;gap:8px;
+    border-left:1px solid var(--line);padding-left:20px;
+  }
+  .lang-btn{
+    background:transparent;border:none;cursor:pointer;
+    font-family:'Manrope',sans-serif;font-size:0.68rem;letter-spacing:0.18em;
+    text-transform:uppercase;color:rgba(255,255,255,0.35);font-weight:600;
+    transition:color 0.2s ease;padding:0;
+  }
+  .lang-btn:hover{color:var(--gold);}
+  .lang-btn.active{color:var(--gold);}
+  .lang-divider{color:rgba(255,255,255,0.12);font-size:0.7rem;}
+
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;}
+  .hamburger span{width:24px;height:1px;background:var(--ivory);transition:all 0.4s var(--ease);}
+
+  /* ===== SECTION SPACING ===== */
+  section{padding:160px 0;}
+  .section-head{margin-bottom:80px;}
+  .section-head h2{font-size:3rem;font-weight:600;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding-top:180px;padding-bottom:140px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-eyebrow{
+    display:flex;align-items:center;gap:18px;margin-bottom:34px;
+  }
+  .hero-eyebrow span{
+    font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);font-weight:600;
+  }
+  .hero-eyebrow .rule{width:64px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.18;
+    max-width:920px;
+    margin-bottom:36px;
+  }
+  .hero h1 em{
+    font-style:italic;color:var(--gold);
+  }
+  .hero .lead{
+    font-size:1.15rem;color:var(--muted);max-width:520px;font-weight:300;
+    margin-bottom:56px;
+  }
+  .hero-links{display:flex;gap:36px;flex-wrap:wrap;}
+  .hero-links a{
+    font-size:0.74rem;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--muted);font-weight:500;
+    position:relative;padding-bottom:8px;
+    transition:color 0.4s var(--ease);
+  }
+  .hero-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;
+    background:var(--gold);transform:scaleX(0);transform-origin:left;
+    transition:transform 0.4s var(--ease);
+  }
+  .hero-links a:hover{color:var(--gold);}
+  .hero-links a:hover::after{transform:scaleX(1);}
+
+  /* ===== ABOUT ===== */
+  .about{border-bottom:1px solid var(--line);}
+  .about-grid{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:90px;align-items:start;
+  }
+  .about-grid h2{
+    font-size:2.6rem;position:sticky;top:160px;
+  }
+  .about-text p{
+    color:var(--muted);font-size:1.05rem;margin-bottom:24px;font-weight:300;
+  }
+  .about-text p strong{color:var(--ivory);font-weight:500;}
+  .about-text .signature-line{
+    margin-top:48px;padding-top:28px;border-top:1px solid var(--line);
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--gold);
+  }
+
+  /* ===== SKILLS ===== */
+  .skills{border-bottom:1px solid var(--line);}
+  .skills-list{display:flex;flex-direction:column;}
+  .skill-row{
+    display:grid;grid-template-columns:0.3fr 0.25fr 1fr;gap:40px;
+    padding:36px 0;border-bottom:1px solid var(--line);
+    align-items:baseline;
+    transition:padding-left 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .skill-row:hover{padding-left:18px;border-bottom-color:var(--gold);}
+  .skill-row:first-child{border-top:1px solid var(--line);}
+  .skill-num{
+    font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);font-style:italic;
+  }
+  .skill-cat{
+    font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);font-weight:600;
+  }
+  .skill-items{
+    display:flex;flex-wrap:wrap;gap:10px 30px;
+  }
+  .skill-items span{
+    font-size:1.05rem;font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--ivory);
+  }
+
+  /* ===== PROJECTS ===== */
+  .projects{border-bottom:1px solid var(--line);}
+  .project-row{
+    display:grid;grid-template-columns:0.5fr 0.7fr 1.4fr;gap:50px;
+    padding:60px 0;border-bottom:1px solid var(--line);
+    transition:transform 0.5s var(--ease);
+  }
+  .project-row:first-of-type{border-top:1px solid var(--line);}
+  .project-row:hover{transform:translateX(10px);}
+  .project-index{
+    font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);font-style:italic;
+  }
+  .project-row h3{
+    font-size:2.1rem;line-height:1.25;margin-bottom:22px;
+    transition:color 0.4s var(--ease);
+  }
+  .project-row:hover h3{color:var(--gold);}
+  .project-tags{display:flex;flex-wrap:wrap;gap:10px;}
+  .project-tags span{
+    font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(200,165,106,0.3);padding:6px 14px;font-weight:600;
+  }
+  .project-desc{color:var(--muted);font-size:1rem;font-weight:300;align-self:center;}
+
+  /* ===== CONTACT ===== */
+  .contact-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:90px;align-items:start;
+  }
+  .contact-form{display:flex;flex-direction:column;gap:34px;}
+  .form-group{position:relative;}
+  .form-group label{
+    display:block;font-size:0.7rem;letter-spacing:0.24em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:14px;font-weight:600;
+  }
+  .form-group input, .form-group textarea{
+    width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
+    padding:10px 0;color:var(--ivory);font-family:'Manrope',sans-serif;font-size:1rem;
+    font-weight:300;resize:none;
+    transition:border-color 0.4s var(--ease);
+  }
+  .form-group input:focus, .form-group textarea:focus{
+    outline:none;border-bottom-color:var(--gold);
+  }
+  .submit-btn{
+    margin-top:10px;align-self:flex-start;
+    background:transparent;border:1px solid var(--gold);color:var(--gold);
+    font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;font-weight:600;
+    padding:18px 44px;cursor:pointer;
+    transition:all 0.4s var(--ease);
+  }
+  .submit-btn:hover{background:var(--gold);color:var(--bg);}
+  .form-status{font-size:0.78rem;color:var(--gold);font-weight:500;min-height:18px;letter-spacing:0.05em;}
+
+  .contact-info{display:flex;flex-direction:column;gap:0;}
+  .contact-item{
+    display:flex;flex-direction:column;gap:8px;padding:32px 0;
+    border-bottom:1px solid var(--line);
+    transition:padding-left 0.4s var(--ease);
+  }
+  .contact-item:first-child{border-top:1px solid var(--line);}
+  .contact-item small{
+    font-size:0.7rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--muted);font-weight:600;
+  }
+  .contact-item strong{
+    font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;
+    transition:color 0.4s var(--ease);
+  }
+  a.contact-item:hover{padding-left:14px;}
+  a.contact-item:hover strong{color:var(--gold);}
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:50px 0;text-align:center;
+    font-size:0.7rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--muted);font-weight:600;
+  }
+  footer .gold{color:var(--gold);}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .about-grid, .contact-grid{grid-template-columns:1fr;gap:50px;}
+    .about-grid h2{position:static;}
+    .project-row{grid-template-columns:1fr;gap:16px;}
+    .skill-row{grid-template-columns:1fr;gap:14px;}
+    section{padding:110px 0;}
+    .container{padding:0 28px;}
+  }
+  @media (max-width:760px){
+    .navigation-menu{position:static;}
+    .nav-links{
+      position:fixed;top:0;right:-100%;height:100vh;width:72%;max-width:300px;
+      background:var(--bg);border-left:1px solid var(--line);
+      flex-direction:column;justify-content:center;align-items:flex-start;
+      padding:48px;gap:34px;transition:right 0.5s var(--ease);
+    }
+    .nav-links.active{right:0;}
+    .language-switcher{display:none;}
+    .hamburger{display:flex;}
+    .hamburger.active span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+    .hamburger.active span:nth-child(2){opacity:0;}
+    .hamburger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+    .hero{padding-top:160px;}
+    .hero h1{font-size:2.4rem;}
+    .section-head h2{font-size:2.2rem;}
+    .project-row h3{font-size:1.6rem;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-container">
+    <a href="#home" class="brand-logo-area">
+      <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="subtle-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+        <path d="M 15 20 L 35 20 L 45 30" stroke="rgba(197,160,89,0.12)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 85 80 L 65 80 L 55 70" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 35 30 L 35 75" stroke="#C5A059" stroke-width="4.5" stroke-linecap="round" filter="url(#subtle-glow)"/>
+        <circle cx="35" cy="30" r="3.5" fill="#05070B" stroke="#C5A059" stroke-width="2"/>
+        <circle cx="35" cy="75" r="3.5" fill="#C5A059"/>
+        <path d="M 48 30 H 68 C 78 30, 78 52, 68 52 H 48 V 75" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 58 52 L 74 71 C 76 73, 79 75, 83 75" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="83" cy="75" r="3.5" fill="#05070B" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="48" cy="52" r="2.5" fill="#C5A059"/>
+        <circle cx="68" cy="52" r="2.5" fill="#FFFFFF"/>
+      </svg>
+      <div class="logo-text-wrapper">
+        <span class="brand-name"><span>I</span>R</span>
+        <span class="brand-tagline">Engineering</span>
+      </div>
+    </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <nav class="navigation-menu">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link" data-i18n="nav.about">Hakkımda</a></li>
+        <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Yetkinlikler</a></li>
+        <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projeler</a></li>
+        <li><a href="#contact" class="nav-link" data-i18n="nav.contact">İletişim</a></li>
+      </ul>
+      <div class="language-switcher">
+        <button type="button" class="lang-btn active" data-lang="tr">TR</button>
+        <span class="lang-divider">/</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <span class="lang-divider">/</span>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow reveal visible">
+      <span class="rule"></span>
+      <span data-i18n="hero.eyebrow">Electrical and Electronics Engineer</span>
+    </div>
+    <h1 class="reveal visible" data-i18n="hero.title">Geleceğin Teknolojilerini <em>Şekillendiren</em><br>Mühendislik Çözümleri.</h1>
+    <p class="lead reveal visible" data-i18n="hero.lead">İstanbul'da yaşayan; gömülü sistemler, devre tasarımı ve yazılım geliştirme odaklı projeler üreten teknoloji araştırmacısı.</p>
+    <div class="hero-links reveal visible">
+      <a href="mailto:brhmrezan@gmail.com" data-i18n="hero.email">E-posta</a>
+      <a href="https://www.linkedin.com/in/i̇brahimrezan" target="_blank">LinkedIn</a>
+      <a href="#contact" data-i18n="hero.contact">İletişim</a>
+      <a href="#projects" data-i18n="hero.projectsLink">Projeler</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="about.eyebrow">Hakkımda</span>
+        <h2 data-i18n="about.title">Mühendislik, <br>disiplinle <br>buluştuğunda.</h2>
+      </div>
+      <div class="about-text reveal">
+        <p data-i18n="about.p1">İstanbul merkezli olarak çalışıyor, elektronik ve gömülü sistemler alanında donanım ile yazılımın kesiştiği projeler geliştiriyorum. Çalışmalarımın temelini <strong>C/C++</strong> ve <strong>Embedded C</strong> ile yazılan, gerçek dünya problemlerine yönelik gömülü yazılım mimarileri oluşturuyor.</p>
+        <p data-i18n="about.p2">Devre tasarımı süreçlerinde, sensör entegrasyonundan sistem davranışının simülasyon ortamında doğrulanmasına kadar olan bütün aşamalarla ilgileniyorum. Tinkercad üzerinde geliştirdiğim prototipler, fikrin çalışan bir sisteme dönüşmesindeki ara adımları görünür kılıyor.</p>
+        <p data-i18n="about.p3">Havacılık ve savunma sanayii alanındaki teknolojik gelişmeleri — <strong>TUSAŞ, ASELSAN</strong> ve benzeri kurumların çalışmalarını — yakından takip ediyorum. Teknoloji kamplarına ve araştırma programlarına katılarak, mühendislik vizyonumu somut projeler üzerinden sürekli güncelliyorum.</p>
+        <div class="signature-line" data-i18n="about.signature">"Detayda disiplin, bütünde vizyon."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="skills.eyebrow">Yetkinlikler</span>
+      <h2 data-i18n="skills.title">Teknik Donanım</h2>
+    </div>
+    <div class="skills-list">
+      <div class="skill-row reveal">
+        <span class="skill-num">01</span>
+        <span class="skill-cat" data-i18n="skills.cat1">Yazılım</span>
+        <div class="skill-items">
+          <span>C</span><span>C++</span><span>Embedded C</span>
+        </div>
+      </div>
+      <div class="skill-row reveal">
+        <span class="skill-num">02</span>
+        <span class="skill-cat" data-i18n="skills.cat2">Donanım</span>
+        <div class="skill-items">
+          <span data-i18n="skills.item1">Arduino Mimarisi</span><span data-i18n="skills.item2">Tinkercad Simülasyonları</span><span data-i18n="skills.item3">Sensör Entegrasyonu — HC-SR04, LDR, TMP36</span>
+        </div>
+      </div>
+      <div class="skill-row reveal">
+        <span class="skill-num">03</span>
+        <span class="skill-cat" data-i18n="skills.cat3">Alanlar</span>
+        <div class="skill-items">
+          <span data-i18n="skills.item4">Gömülü Sistemler</span><span data-i18n="skills.item5">Devre Tasarımı</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="projects.eyebrow">Projeler</span>
+      <h2 data-i18n="projects.title">Seçili Çalışmalar</h2>
+    </div>
+
+    <div class="project-row reveal">
+      <span class="project-index">01</span>
+      <div>
+        <h3 data-i18n="projects.p1title">Konuşmayı Metne Çeviren Yazılım Prototipleri</h3>
+        <div class="project-tags">
+          <span>C</span><span>Vosk</span><span data-i18n="projects.p1tag3">Ses İşleme</span>
+        </div>
+      </div>
+      <p class="project-desc" data-i18n="projects.p1desc">C dili ve Vosk kütüphanesi temel alınarak geliştirilen, işitme engelli bireylerin günlük iletişimini kolaylaştırmayı hedefleyen, gerçek zamanlı konuşma tanıma prototipi.</p>
+    </div>
+
+    <div class="project-row reveal">
+      <span class="project-index">02</span>
+      <div>
+        <h3 data-i18n="projects.p2title">Arduino Tabanlı Akıllı Mesafe Alarm Sistemi</h3>
+        <div class="project-tags">
+          <span>Arduino</span><span>HC-SR04</span><span>LDR</span><span>TMP36</span>
+        </div>
+      </div>
+      <p class="project-desc" data-i18n="projects.p2desc">HC-SR04 ultrasonik sensör, LDR ve TMP36 entegrasyonuyla donatılmış, Tinkercad ortamında simüle edilen akıllı mesafe algılama ve uyarı sistemi.</p>
+    </div>
+
+    <div class="project-row reveal">
+      <span class="project-index">03</span>
+      <div>
+        <h3 data-i18n="projects.p3title">Teknoloji ve Ar-Ge Çalışmaları</h3>
+        <div class="project-tags">
+          <span data-i18n="projects.p3tag1">Ar-Ge</span><span data-i18n="projects.p3tag2">Araştırma</span><span data-i18n="projects.p3tag3">Ürün Geliştirme</span>
+        </div>
+      </div>
+      <p class="project-desc" data-i18n="projects.p3desc">Teknoloji zirveleri, araştırma programları ve yetkinlik geliştirme kampları kapsamında yürütülen, küresel ürün geliştirme süreçlerine odaklanan akademik ve vizyoner çalışmalar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="contact.eyebrow">İletişim</span>
+      <h2 data-i18n="contact.title">Birlikte Çalışalım</h2>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form reveal" id="contactForm">
+        <div class="form-group">
+          <label for="name" data-i18n="contact.name">Ad Soyad</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email" data-i18n="contact.emailLabel">E-posta</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="message" data-i18n="contact.message">Mesaj</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn" data-i18n="contact.send">Gönder</button>
+        <span class="form-status" id="formStatus"></span>
+      </form>
+      <div class="contact-info reveal">
+        <a class="contact-item" href="mailto:brhmrezan@gmail.com" target="_blank">
+          <small data-i18n="contact.email">E-posta</small>
+          <strong>brhmrezan@gmail.com</strong>
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/i̇brahimrezan" target="_blank">
+          <small>LinkedIn</small>
+          <strong>linkedin.com/in/i̇brahimrezan</strong>
+        </a>
+        <div class="contact-item">
+          <small data-i18n="contact.location">Lokasyon</small>
+          <strong>İstanbul, Türkiye</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  İbrahim Rezan <span class="gold">·</span> Electrical and Electronics Engineer <span class="gold">·</span> 2026
+</footer>
+
+<script>
+  // ===== i18n =====
+  const translations = {
+    tr: {
+      "nav.about": "Hakkımda",
+      "nav.skills": "Yetkinlikler",
+      "nav.projects": "Projeler",
+      "nav.contact": "İletişim",
+      "hero.eyebrow": "Electrical and Electronics Engineer",
+      "hero.title": "Geleceğin Teknolojilerini <em>Şekillendiren</em><br>Mühendislik Çözümleri.",
+      "hero.lead": "İstanbul'da yaşayan; gömülü sistemler, devre tasarımı ve yazılım geliştirme odaklı projeler üreten teknoloji araştırmacısı.",
+      "hero.email": "E-posta",
+      "hero.contact": "İletişim",
+      "hero.projectsLink": "Projeler",
+      "about.eyebrow": "Hakkımda",
+      "about.title": "Mühendislik, <br>disiplinle <br>buluştuğunda.",
+      "about.p1": "İstanbul merkezli olarak çalışıyor, elektronik ve gömülü sistemler alanında donanım ile yazılımın kesiştiği projeler geliştiriyorum. Çalışmalarımın temelini <strong>C/C++</strong> ve <strong>Embedded C</strong> ile yazılan, gerçek dünya problemlerine yönelik gömülü yazılım mimarileri oluşturuyor.",
+      "about.p2": "Devre tasarımı süreçlerinde, sensör entegrasyonundan sistem davranışının simülasyon ortamında doğrulanmasına kadar olan bütün aşamalarla ilgileniyorum. Tinkercad üzerinde geliştirdiğim prototipler, fikrin çalışan bir sisteme dönüşmesindeki ara adımları görünür kılıyor.",
+      "about.p3": "Havacılık ve savunma sanayii alanındaki teknolojik gelişmeleri — <strong>TUSAŞ, ASELSAN</strong> ve benzeri kurumların çalışmalarını — yakından takip ediyorum. Teknoloji kamplarına ve araştırma programlarına katılarak, mühendislik vizyonumu somut projeler üzerinden sürekli güncelliyorum.",
+      "about.signature": "\u201CDetayda disiplin, bütünde vizyon.\u201D",
+      "skills.eyebrow": "Yetkinlikler",
+      "skills.title": "Teknik Donanım",
+      "skills.cat1": "Yazılım",
+      "skills.cat2": "Donanım",
+      "skills.cat3": "Alanlar",
+      "skills.item1": "Arduino Mimarisi",
+      "skills.item2": "Tinkercad Simülasyonları",
+      "skills.item3": "Sensör Entegrasyonu — HC-SR04, LDR, TMP36",
+      "skills.item4": "Gömülü Sistemler",
+      "skills.item5": "Devre Tasarımı",
+      "projects.eyebrow": "Projeler",
+      "projects.title": "Seçili Çalışmalar",
+      "projects.p1title": "Konuşmayı Metne Çeviren Yazılım Prototipleri",
+      "projects.p1tag3": "Ses İşleme",
+      "projects.p1desc": "C dili ve Vosk kütüphanesi temel alınarak geliştirilen, işitme engelli bireylerin günlük iletişimini kolaylaştırmayı hedefleyen, gerçek zamanlı konuşma tanıma prototipi.",
+      "projects.p2title": "Arduino Tabanlı Akıllı Mesafe Alarm Sistemi",
+      "projects.p2desc": "HC-SR04 ultrasonik sensör, LDR ve TMP36 entegrasyonuyla donatılmış, Tinkercad ortamında simüle edilen akıllı mesafe algılama ve uyarı sistemi.",
+      "projects.p3title": "Teknoloji ve Ar-Ge Çalışmaları",
+      "projects.p3tag1": "Ar-Ge",
+      "projects.p3tag2": "Araştırma",
+      "projects.p3tag3": "Ürün Geliştirme",
+      "projects.p3desc": "Teknoloji zirveleri, araştırma programları ve yetkinlik geliştirme kampları kapsamında yürütülen, küresel ürün geliştirme süreçlerine odaklanan akademik ve vizyoner çalışmalar.",
+      "contact.eyebrow": "İletişim",
+      "contact.title": "Birlikte Çalışalım",
+      "contact.name": "Ad Soyad",
+      "contact.emailLabel": "E-posta",
+      "contact.message": "Mesaj",
+      "contact.send": "Gönder",
+      "contact.email": "E-posta",
+      "contact.location": "Lokasyon",
+      "form.success": "Mesajınız iletildi. En kısa sürede dönüş yapılacaktır."
+    },
+    en: {
+      "nav.about": "About",
+      "nav.skills": "Skills",
+      "nav.projects": "Projects",
+      "nav.contact": "Contact",
+      "hero.eyebrow": "Electrical and Electronics Engineer",
+      "hero.title": "Engineering Solutions <em>Shaping</em><br>the Technologies of Tomorrow.",
+      "hero.lead": "Based in Istanbul; a technology researcher building projects focused on embedded systems, circuit design and software development.",
+      "hero.email": "Email",
+      "hero.contact": "Contact",
+      "hero.projectsLink": "Projects",
+      "about.eyebrow": "About",
+      "about.title": "Where engineering <br>meets <br>discipline.",
+      "about.p1": "Working from Istanbul, I develop projects at the intersection of hardware and software within electronics and embedded systems. My work is grounded in <strong>C/C++</strong> and <strong>Embedded C</strong>, building embedded software architectures aimed at real-world problems.",
+      "about.p2": "In circuit design processes, I focus on every stage from sensor integration to verifying system behavior within a simulation environment. The prototypes I build on Tinkercad make visible the intermediate steps between an idea and a working system.",
+      "about.p3": "I closely follow technological developments in aerospace and defense — including the work of institutions such as <strong>TUSAŞ and ASELSAN</strong>. By taking part in technology camps and research programs, I continuously refine my engineering vision through concrete projects.",
+      "about.signature": "\u201CDiscipline in detail, vision in the whole.\u201D",
+      "skills.eyebrow": "Skills",
+      "skills.title": "Technical Toolkit",
+      "skills.cat1": "Software",
+      "skills.cat2": "Hardware",
+      "skills.cat3": "Focus Areas",
+      "skills.item1": "Arduino Architecture",
+      "skills.item2": "Tinkercad Simulations",
+      "skills.item3": "Sensor Integration — HC-SR04, LDR, TMP36",
+      "skills.item4": "Embedded Systems",
+      "skills.item5": "Circuit Design",
+      "projects.eyebrow": "Projects",
+      "projects.title": "Selected Work",
+      "projects.p1title": "Speech-to-Text Software Prototypes",
+      "projects.p1tag3": "Audio Processing",
+      "projects.p1desc": "A real-time speech recognition prototype built with the C language and the Vosk library, aimed at easing daily communication for the hearing impaired.",
+      "projects.p2title": "Arduino-Based Smart Distance Alarm System",
+      "projects.p2desc": "A smart distance-detection and alert system simulated in Tinkercad, equipped with an HC-SR04 ultrasonic sensor, LDR and TMP36 integration.",
+      "projects.p3title": "Technology &amp; R&amp;D Work",
+      "projects.p3tag1": "R&amp;D",
+      "projects.p3tag2": "Research",
+      "projects.p3tag3": "Product Development",
+      "projects.p3desc": "Academic and visionary work carried out within technology summits, research programs and skill-development camps, focused on global product development processes.",
+      "contact.eyebrow": "Contact",
+      "contact.title": "Let's Work Together",
+      "contact.name": "Full Name",
+      "contact.emailLabel": "Email",
+      "contact.message": "Message",
+      "contact.send": "Send",
+      "contact.email": "Email",
+      "contact.location": "Location",
+      "form.success": "Your message has been sent. I'll get back to you shortly."
+    },
+    de: {
+      "nav.about": "Über mich",
+      "nav.skills": "Kompetenzen",
+      "nav.projects": "Projekte",
+      "nav.contact": "Kontakt",
+      "hero.eyebrow": "Elektro- und Elektronikingenieur",
+      "hero.title": "Ingenieurlösungen, die <em>die Technologien</em><br>von morgen prägen.",
+      "hero.lead": "Lebt in Istanbul; ein Technologieforscher, der Projekte mit Schwerpunkt auf eingebetteten Systemen, Schaltungsdesign und Softwareentwicklung realisiert.",
+      "hero.email": "E-Mail",
+      "hero.contact": "Kontakt",
+      "hero.projectsLink": "Projekte",
+      "about.eyebrow": "Über mich",
+      "about.title": "Wenn Technik <br>auf Disziplin <br>trifft.",
+      "about.p1": "Von Istanbul aus entwickle ich Projekte an der Schnittstelle von Hardware und Software im Bereich Elektronik und eingebettete Systeme. Grundlage meiner Arbeit sind <strong>C/C++</strong> und <strong>Embedded C</strong>, mit denen ich eingebettete Softwarearchitekturen für reale Problemstellungen entwerfe.",
+      "about.p2": "Im Bereich Schaltungsdesign befasse ich mich mit allen Schritten — von der Sensorintegration bis zur Verifikation des Systemverhaltens in einer Simulationsumgebung. Die auf Tinkercad entwickelten Prototypen machen die Zwischenschritte vom Konzept zum funktionierenden System sichtbar.",
+      "about.p3": "Ich verfolge aufmerksam technologische Entwicklungen in der Luft- und Raumfahrt- sowie Verteidigungsindustrie — darunter die Arbeiten von Institutionen wie <strong>TUSAŞ und ASELSAN</strong>. Durch die Teilnahme an Technologie-Camps und Forschungsprogrammen schärfe ich meine ingenieurtechnische Vision fortlaufend anhand konkreter Projekte.",
+      "about.signature": "\u201CDisziplin im Detail, Vision im Ganzen.\u201D",
+      "skills.eyebrow": "Kompetenzen",
+      "skills.title": "Technisches Profil",
+      "skills.cat1": "Software",
+      "skills.cat2": "Hardware",
+      "skills.cat3": "Schwerpunkte",
+      "skills.item1": "Arduino-Architektur",
+      "skills.item2": "Tinkercad-Simulationen",
+      "skills.item3": "Sensorintegration — HC-SR04, LDR, TMP36",
+      "skills.item4": "Eingebettete Systeme",
+      "skills.item5": "Schaltungsdesign",
+      "projects.eyebrow": "Projekte",
+      "projects.title": "Ausgewählte Arbeiten",
+      "projects.p1title": "Sprache-zu-Text-Softwareprototypen",
+      "projects.p1tag3": "Audioverarbeitung",
+      "projects.p1desc": "Ein Echtzeit-Spracherkennungsprototyp, entwickelt mit der Programmiersprache C und der Vosk-Bibliothek, zur Erleichterung der täglichen Kommunikation für Hörgeschädigte.",
+      "projects.p2title": "Arduino-basiertes intelligentes Abstandsalarmsystem",
+      "projects.p2desc": "Ein in Tinkercad simuliertes intelligentes Abstandserkennungs- und Warnsystem, ausgestattet mit einem HC-SR04-Ultraschallsensor sowie LDR- und TMP36-Integration.",
+      "projects.p3title": "Technologie- &amp; F&amp;E-Arbeiten",
+      "projects.p3tag1": "F&amp;E",
+      "projects.p3tag2": "Forschung",
+      "projects.p3tag3": "Produktentwicklung",
+      "projects.p3desc": "Akademische und visionäre Arbeiten im Rahmen von Technologiegipfeln, Forschungsprogrammen und Kompetenz-Camps mit Fokus auf globale Produktentwicklungsprozesse.",
+      "contact.eyebrow": "Kontakt",
+      "contact.title": "Lassen Sie uns zusammenarbeiten",
+      "contact.name": "Vor- und Nachname",
+      "contact.emailLabel": "E-Mail",
+      "contact.message": "Nachricht",
+      "contact.send": "Senden",
+      "contact.email": "E-Mail",
+      "contact.location": "Standort",
+      "form.success": "Ihre Nachricht wurde gesendet. Ich melde mich in Kürze bei Ihnen."
+    }
+  };
+
+  function applyLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const value = translations[lang] && translations[lang][key];
+      if (value !== undefined) {
+        el.innerHTML = value;
+      }
+    });
+    document.documentElement.setAttribute('lang', lang);
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    localStorage.setItem('site-lang', lang);
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.getAttribute('data-lang'));
+    });
+  });
+
+  // Apply saved or default language on load
+  const savedLang = localStorage.getItem('site-lang') || 'tr';
+  applyLanguage(savedLang);
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+  });
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      hamburger.classList.remove('active');
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -80px 0px" });
+  reveals.forEach(el => observer.observe(el));
+
+  // Contact form (demo)
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const lang = localStorage.getItem('site-lang') || 'tr';
+    status.textContent = translations[lang]['form.success'];
+    form.reset();
+    setTimeout(() => status.textContent = "", 4000);
+  });
+</script>
+
+</body>
+</html>
