@@ -330,6 +330,14 @@
   }
   @media (max-width:760px){
     .navigation-menu{position:static;}
+    .header-container{padding:0 20px;}
+    .logo-svg{width:38px;height:38px;}
+    .brand-logo-area{gap:9px;}
+    .brand-name{font-size:17px;}
+    .brand-tagline{font-size:7px;letter-spacing:3px;}
+    .navigation-menu{gap:0;}
+    .language-switcher{gap:5px;padding-left:9px;}
+    .lang-btn{font-size:0.62rem;letter-spacing:0.1em;}
     .nav-links{
       position:fixed;top:0;right:-100%;height:100vh;width:72%;max-width:300px;
       background:var(--bg);border-left:1px solid var(--line);
@@ -337,7 +345,6 @@
       padding:48px;gap:34px;transition:right 0.5s var(--ease);
     }
     .nav-links.active{right:0;}
-    .language-switcher{display:none;}
     .hamburger{display:flex;}
     .hamburger.active span:nth-child(1){transform:translateY(6px) rotate(45deg);}
     .hamburger.active span:nth-child(2){opacity:0;}
