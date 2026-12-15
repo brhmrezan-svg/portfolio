@@ -169,7 +169,6 @@
   .copy-button:focus-visible,.modal-links a:focus-visible{
     outline:1px solid var(--gold);outline-offset:6px;
   }
-  .hero-links a.download-link{color:var(--gold);}
 
 
   /* ===== ABOUT ===== */
@@ -188,24 +187,6 @@
     margin-top:48px;padding-top:28px;border-top:1px solid var(--line);
     font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--gold);
   }
-
-  /* ===== JOURNEY ===== */
-  .journey{border-bottom:1px solid var(--line);}
-  .timeline{position:relative;max-width:820px;margin-left:auto;padding-left:34px;}
-  .timeline::before{
-    content:'';position:absolute;top:10px;bottom:10px;left:5px;width:1px;
-    background:linear-gradient(to bottom,transparent,var(--gold) 8%,var(--gold) 92%,transparent);
-  }
-  .timeline-item{position:relative;padding:0 0 46px 28px;}
-  .timeline-item:last-child{padding-bottom:0;}
-  .timeline-item::before{
-    content:'';position:absolute;left:-34px;top:8px;width:9px;height:9px;
-    border:1px solid var(--gold);border-radius:50%;background:var(--bg);
-  }
-  .timeline-meta{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;}
-  .timeline-item h3{font-size:1.75rem;margin:6px 0;}
-  .timeline-item p{color:var(--muted);font-size:.95rem;}
-
 
   /* ===== SKILLS ===== */
   .skills{border-bottom:1px solid var(--line);}
@@ -435,7 +416,6 @@
       border:1px solid var(--line);font-size:.68rem;letter-spacing:.12em;text-align:center;
     }
     .hero-links a::after{display:none;}
-    .hero-links a.download-link{border-color:rgba(200,165,106,.42);}
     section{padding:76px 0;}
     .container{
       padding-left:max(20px,env(safe-area-inset-left));
@@ -446,16 +426,10 @@
     .eyebrow{font-size:.68rem;letter-spacing:.18em;margin-bottom:14px;}
     .about-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:30px;}
     .about-grid h2{font-size:clamp(2rem,8vw,2.5rem);}
-    .about-text p,.project-desc,.timeline-item p,.modal-section p,.modal-section li{
+    .about-text p,.project-desc,.modal-section p,.modal-section li{
       font-size:16px;line-height:1.65;
     }
     .about-text .signature-line{margin-top:32px;padding-top:22px;font-size:1.1rem;}
-    .timeline{margin-left:0;padding-left:24px;}
-    .timeline::before{left:4px;}
-    .timeline-item{padding:0 0 32px 18px;}
-    .timeline-item::before{left:-24px;}
-    .timeline-item h3{font-size:clamp(1.5rem,6vw,1.8rem);line-height:1.15;}
-    .timeline-meta{font-size:.65rem;letter-spacing:.13em;overflow-wrap:anywhere;}
     .skill-row{grid-template-columns:32px minmax(0,1fr);gap:8px 12px;padding:20px 0;}
     .skill-num{grid-row:1 / span 2;}
     .skill-cat{font-size:.68rem;letter-spacing:.14em;}
@@ -546,7 +520,6 @@
     <nav class="navigation-menu">
       <ul class="nav-links" id="navLinks">
         <li><a href="#about" class="nav-link" data-i18n="nav.about">Hakkımda</a></li>
-        <li><a href="#journey" class="nav-link" data-i18n="nav.journey">Eğitim &amp; Yolculuk</a></li>
         <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Yetkinlikler</a></li>
         <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projeler</a></li>
         <li><a href="#certificates" class="nav-link" data-i18n="nav.certificates">Sertifikalar</a></li>
@@ -579,7 +552,6 @@
       <a href="mailto:brhmrezan@gmail.com" data-i18n="hero.email">E-posta</a>
       <a href="https://www.linkedin.com/in/ibrahimrezan" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/brhmrezan-svg" target="_blank" rel="noopener">GitHub</a>
-      <a href="cv.pdf" download class="download-link" data-i18n="hero.cv">CV İndir</a>
       <a href="#contact" data-i18n="hero.contact">İletişim</a>
       <a href="#projects" data-i18n="hero.projectsLink">Projeler</a>
     </div>
@@ -601,34 +573,6 @@
         <p data-i18n="about.p3">Havacılık ve savunma sanayii alanındaki teknolojik gelişmeleri — <strong>TUSAŞ, ASELSAN</strong> ve benzeri kurumların çalışmalarını — yakından takip ediyorum. Teknoloji kamplarına ve araştırma programlarına katılarak, mühendislik vizyonumu somut projeler üzerinden sürekli güncelliyorum.</p>
         <div class="signature-line" data-i18n="about.signature">"Detayda disiplin, bütünde vizyon."</div>
       </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ===== JOURNEY ===== -->
-<section class="journey" id="journey">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="journey.eyebrow">Eğitim &amp; Yolculuk</span>
-      <h2 data-i18n="journey.title">Mühendislik Yolculuğu</h2>
-    </div>
-    <div class="timeline">
-      <article class="timeline-item reveal">
-        <span class="timeline-meta" data-i18n="journey.universityMeta">[Yıl aralığı]</span>
-        <h3 data-i18n="journey.universityTitle">[Üniversite] · [Bölüm]</h3>
-        <p data-i18n="journey.universityDesc">Üniversite eğitimi bilgileri eklenecek.</p>
-      </article>
-      <article class="timeline-item reveal">
-        <span class="timeline-meta" data-i18n="journey.tubitakMeta">Araştırma · TÜBİTAK 2209-A</span>
-        <h3 data-i18n="journey.tubitakTitle">Akıllı Soğuk Zincir Kapsülü</h3>
-        <p data-i18n="journey.tubitakDesc">Tıbbi ürünlerin taşınması için IoT tabanlı izleme sistemi araştırma ve geliştirme süreci.</p>
-      </article>
-      <article class="timeline-item reveal">
-        <span class="timeline-meta" data-i18n="journey.academyMeta">Programlar · Savunma Sanayii Akademisi</span>
-        <h3 data-i18n="journey.academyTitle">Yetkinlik ve Kariyer Programları</h3>
-        <p data-i18n="journey.academyDesc">Milli Yetkinlik Hamlesi kapsamındaki eğitim ve gelişim programları.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -828,10 +772,6 @@
           <small>GitHub</small>
           <strong>github.com/brhmrezan-svg</strong>
         </a>
-        <a class="contact-item" href="cv.pdf" download>
-          <small data-i18n="contact.cvLabel">CV / Lebenslauf</small>
-          <strong data-i18n="hero.cv">CV İndir</strong>
-        </a>
         <div class="contact-item">
           <small data-i18n="contact.location">Lokasyon</small>
           <strong>İstanbul, Türkiye</strong>
@@ -852,7 +792,6 @@
   const translations = {
     tr: {
       "nav.about": "Hakkımda",
-      "nav.journey": "Yolculuk",
       "nav.skills": "Yetkinlikler",
       "nav.projects": "Projeler",
       "nav.certificates": "Sertifikalar",
@@ -861,7 +800,6 @@
       "hero.title": "Geleceğin Teknolojilerini <em>Şekillendiren</em><br>Mühendislik Çözümleri.",
       "hero.lead": "İstanbul'da yaşayan; gömülü sistemler, devre tasarımı ve yazılım geliştirme odaklı projeler üreten teknoloji araştırmacısı.",
       "hero.email": "E-posta",
-      "hero.cv": "CV İndir",
       "hero.contact": "İletişim",
       "hero.projectsLink": "Projeler",
       "about.eyebrow": "Hakkımda",
@@ -870,17 +808,6 @@
       "about.p2": "Devre tasarımı süreçlerinde, sensör entegrasyonundan sistem davranışının simülasyon ortamında doğrulanmasına kadar olan bütün aşamalarla ilgileniyorum. Tinkercad üzerinde geliştirdiğim prototipler, fikrin çalışan bir sisteme dönüşmesindeki ara adımları görünür kılıyor.",
       "about.p3": "Havacılık ve savunma sanayii alanındaki teknolojik gelişmeleri — <strong>TUSAŞ, ASELSAN</strong> ve benzeri kurumların çalışmalarını — yakından takip ediyorum. Teknoloji kamplarına ve araştırma programlarına katılarak, mühendislik vizyonumu somut projeler üzerinden sürekli güncelliyorum.",
       "about.signature": "\u201CDetayda disiplin, bütünde vizyon.\u201D",
-      "journey.eyebrow": "Eğitim &amp; Yolculuk",
-      "journey.title": "Mühendislik Yolculuğu",
-      "journey.universityMeta": "[Yıl aralığı]",
-      "journey.universityTitle": "[Üniversite] · [Bölüm]",
-      "journey.universityDesc": "Üniversite eğitimi bilgileri eklenecek.",
-      "journey.tubitakMeta": "Araştırma · TÜBİTAK 2209-A",
-      "journey.tubitakTitle": "Akıllı Soğuk Zincir Kapsülü",
-      "journey.tubitakDesc": "Tıbbi ürünlerin taşınması için IoT tabanlı izleme sistemi araştırma ve geliştirme süreci.",
-      "journey.academyMeta": "Programlar · Savunma Sanayii Akademisi",
-      "journey.academyTitle": "Yetkinlik ve Kariyer Programları",
-      "journey.academyDesc": "Milli Yetkinlik Hamlesi kapsamındaki eğitim ve gelişim programları.",
       "skills.eyebrow": "Yetkinlikler",
       "skills.title": "Teknik Donanım",
       "skills.cat1": "Yazılım",
@@ -926,7 +853,6 @@
       "contact.copy": "Kopyala",
       "contact.copied": "Kopyalandı",
       "contact.copyError": "Kopyalama başarısız oldu",
-      "contact.cvLabel": "Özgeçmiş",
       "contact.location": "Lokasyon",
       "a11y.copyEmail": "E-posta adresini kopyala",
       "a11y.close": "Kapat",
@@ -945,7 +871,6 @@
     },
     en: {
       "nav.about": "About",
-      "nav.journey": "Journey",
       "nav.skills": "Skills",
       "nav.projects": "Projects",
       "nav.certificates": "Certificates",
@@ -954,7 +879,6 @@
       "hero.title": "Engineering Solutions <em>Shaping</em><br>the Technologies of Tomorrow.",
       "hero.lead": "Based in Istanbul; a technology researcher building projects focused on embedded systems, circuit design and software development.",
       "hero.email": "Email",
-      "hero.cv": "Download CV",
       "hero.contact": "Contact",
       "hero.projectsLink": "Projects",
       "about.eyebrow": "About",
@@ -963,17 +887,6 @@
       "about.p2": "In circuit design processes, I focus on every stage from sensor integration to verifying system behavior within a simulation environment. The prototypes I build on Tinkercad make visible the intermediate steps between an idea and a working system.",
       "about.p3": "I closely follow technological developments in aerospace and defense — including the work of institutions such as <strong>TUSAŞ and ASELSAN</strong>. By taking part in technology camps and research programs, I continuously refine my engineering vision through concrete projects.",
       "about.signature": "\u201CDiscipline in detail, vision in the whole.\u201D",
-      "journey.eyebrow": "Education &amp; Journey",
-      "journey.title": "Engineering Journey",
-      "journey.universityMeta": "[Years]",
-      "journey.universityTitle": "[University] · [Department]",
-      "journey.universityDesc": "University education details to be added.",
-      "journey.tubitakMeta": "Research · TÜBİTAK 2209-A",
-      "journey.tubitakTitle": "Smart Cold-Chain Capsule",
-      "journey.tubitakDesc": "Research and development of an IoT-based monitoring system for medical transport.",
-      "journey.academyMeta": "Programs · Defense Industry Academy",
-      "journey.academyTitle": "Competency &amp; Career Programs",
-      "journey.academyDesc": "Training and development programs within the National Competency Initiative.",
       "skills.eyebrow": "Skills",
       "skills.title": "Technical Toolkit",
       "skills.cat1": "Software",
@@ -1019,7 +932,6 @@
       "contact.copy": "Copy",
       "contact.copied": "Copied",
       "contact.copyError": "Copy failed",
-      "contact.cvLabel": "Résumé",
       "contact.location": "Location",
       "a11y.copyEmail": "Copy email address",
       "a11y.close": "Close",
@@ -1038,7 +950,6 @@
     },
     de: {
       "nav.about": "Über mich",
-      "nav.journey": "Werdegang",
       "nav.skills": "Kompetenzen",
       "nav.projects": "Projekte",
       "nav.certificates": "Zertifikate",
@@ -1047,7 +958,6 @@
       "hero.title": "Ingenieurlösungen, die <em>die Technologien</em><br>von morgen prägen.",
       "hero.lead": "Lebt in Istanbul; ein Technologieforscher, der Projekte mit Schwerpunkt auf eingebetteten Systemen, Schaltungsdesign und Softwareentwicklung realisiert.",
       "hero.email": "E-Mail",
-      "hero.cv": "Lebenslauf",
       "hero.contact": "Kontakt",
       "hero.projectsLink": "Projekte",
       "about.eyebrow": "Über mich",
@@ -1056,17 +966,6 @@
       "about.p2": "Im Bereich Schaltungsdesign befasse ich mich mit allen Schritten — von der Sensorintegration bis zur Verifikation des Systemverhaltens in einer Simulationsumgebung. Die auf Tinkercad entwickelten Prototypen machen die Zwischenschritte vom Konzept zum funktionierenden System sichtbar.",
       "about.p3": "Ich verfolge aufmerksam technologische Entwicklungen in der Luft- und Raumfahrt- sowie Verteidigungsindustrie — darunter die Arbeiten von Institutionen wie <strong>TUSAŞ und ASELSAN</strong>. Durch die Teilnahme an Technologie-Camps und Forschungsprogrammen schärfe ich meine ingenieurtechnische Vision fortlaufend anhand konkreter Projekte.",
       "about.signature": "\u201CDisziplin im Detail, Vision im Ganzen.\u201D",
-      "journey.eyebrow": "Ausbildung &amp; Werdegang",
-      "journey.title": "Ingenieurischer Werdegang",
-      "journey.universityMeta": "[Zeitraum]",
-      "journey.universityTitle": "[Universität] · [Studiengang]",
-      "journey.universityDesc": "Angaben zur Hochschulausbildung folgen.",
-      "journey.tubitakMeta": "Forschung · TÜBİTAK 2209-A",
-      "journey.tubitakTitle": "Intelligente Kühlkettenkapsel",
-      "journey.tubitakDesc": "Forschung und Entwicklung eines IoT-basierten Überwachungssystems für den Transport medizinischer Güter.",
-      "journey.academyMeta": "Programme · Akademie der Verteidigungsindustrie",
-      "journey.academyTitle": "Kompetenz- und Karriereprogramme",
-      "journey.academyDesc": "Ausbildungs- und Entwicklungsprogramme im Rahmen der Nationalen Kompetenzinitiative.",
       "skills.eyebrow": "Kompetenzen",
       "skills.title": "Technisches Profil",
       "skills.cat1": "Software",
@@ -1112,7 +1011,6 @@
       "contact.copy": "Kopieren",
       "contact.copied": "Kopiert",
       "contact.copyError": "Kopieren fehlgeschlagen",
-      "contact.cvLabel": "Lebenslauf",
       "contact.location": "Standort",
       "a11y.copyEmail": "E-Mail-Adresse kopieren",
       "a11y.close": "Schließen",
