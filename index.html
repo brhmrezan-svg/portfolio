@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>İbrahim Rezan — Mühendislik Portfolyosu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,17 +16,23 @@
     --muted:#9AA3AF;
     --line: rgba(242,235,221,0.08);
     --ease: cubic-bezier(0.25,1,0.5,1);
+    --header-height:80px;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   body{
     background:var(--bg);
     color:var(--ivory);
     font-family:'Manrope',sans-serif;
     font-weight:300;
     line-height:1.7;
-    overflow-x:hidden;
+    overflow-x:hidden;overflow-wrap:anywhere;
   }
+  body.menu-open{overflow:hidden;}
+  section,[id]{scroll-margin-top:var(--header-height);}
+  a,button{-webkit-tap-highlight-color:transparent;}
+  a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offset:4px;}
+  button{font:inherit;}
   ::selection{background:var(--gold);color:var(--bg);}
   h1,h2,h3,h4{
     font-family:'Cormorant Garamond',serif;
@@ -34,7 +40,7 @@
     color:var(--ivory);
     letter-spacing:0.01em;
   }
-  .container{max-width:1180px;margin:0 auto;padding:0 48px;}
+  .container{width:100%;max-width:1180px;margin:0 auto;padding:0 48px;min-width:0;}
   a{color:inherit;text-decoration:none;}
 
 
@@ -56,7 +62,7 @@
   /* ===== NAVBAR ===== */
   /* === HEADER === */
   .site-header{
-    position:fixed;top:0;left:0;width:100%;z-index:1000;height:80px;
+    position:fixed;top:0;left:0;width:100%;z-index:1000;height:var(--header-height);
     background:rgba(5,7,11,0.95);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
@@ -110,19 +116,19 @@
   .lang-divider{color:rgba(255,255,255,0.12);font-size:0.7rem;}
 
 
-  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;background:transparent;border:0;padding:8px;}
   .hamburger span{width:24px;height:1px;background:var(--ivory);transition:all 0.4s var(--ease);}
 
 
   /* ===== SECTION SPACING ===== */
   section{padding:160px 0;}
   .section-head{margin-bottom:80px;}
-  .section-head h2{font-size:3rem;font-weight:600;}
+  .section-head h2{font-size:clamp(2rem,4.4vw,3rem);font-weight:600;}
 
 
   /* ===== HERO ===== */
   .hero{
-    padding-top:180px;padding-bottom:140px;
+    min-height:100dvh;display:flex;align-items:center;padding-top:180px;padding-bottom:140px;
     border-bottom:1px solid var(--line);
   }
   .hero-eyebrow{
@@ -133,7 +139,7 @@
   }
   .hero-eyebrow .rule{width:64px;height:1px;background:var(--gold);}
   .hero h1{
-    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    font-size:clamp(2rem, 6vw, 4.6rem);
     line-height:1.18;
     max-width:920px;
     margin-bottom:36px;
@@ -142,7 +148,7 @@
     font-style:italic;color:var(--gold);
   }
   .hero .lead{
-    font-size:1.15rem;color:var(--muted);max-width:520px;font-weight:300;
+    font-size:clamp(1rem, 2vw, 1.15rem);color:var(--muted);max-width:520px;font-weight:300;
     margin-bottom:56px;
   }
   .hero-links{display:flex;gap:36px;flex-wrap:wrap;}
@@ -159,6 +165,11 @@
   }
   .hero-links a:hover{color:var(--gold);}
   .hero-links a:hover::after{transform:scaleX(1);}
+  .hero-links a:focus-visible,.project-row:focus-visible,.modal-close:focus-visible,
+  .copy-button:focus-visible,.modal-links a:focus-visible{
+    outline:1px solid var(--gold);outline-offset:6px;
+  }
+  .hero-links a.download-link{color:var(--gold);}
 
 
   /* ===== ABOUT ===== */
@@ -177,6 +188,23 @@
     margin-top:48px;padding-top:28px;border-top:1px solid var(--line);
     font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--gold);
   }
+
+  /* ===== JOURNEY ===== */
+  .journey{border-bottom:1px solid var(--line);}
+  .timeline{position:relative;max-width:820px;margin-left:auto;padding-left:34px;}
+  .timeline::before{
+    content:'';position:absolute;top:10px;bottom:10px;left:5px;width:1px;
+    background:linear-gradient(to bottom,transparent,var(--gold) 8%,var(--gold) 92%,transparent);
+  }
+  .timeline-item{position:relative;padding:0 0 46px 28px;}
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:'';position:absolute;left:-34px;top:8px;width:9px;height:9px;
+    border:1px solid var(--gold);border-radius:50%;background:var(--bg);
+  }
+  .timeline-meta{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+  .timeline-item h3{font-size:1.75rem;margin:6px 0;}
+  .timeline-item p{color:var(--muted);font-size:.95rem;}
 
 
   /* ===== SKILLS ===== */
@@ -227,6 +255,10 @@
     border:1px solid rgba(200,165,106,0.3);padding:6px 14px;font-weight:600;
   }
   .project-desc{color:var(--muted);font-size:1rem;font-weight:300;align-self:center;}
+  .project-row{
+    width:100%;font:inherit;color:inherit;text-align:left;background:transparent;
+    border-top:0;border-left:0;border-right:0;cursor:pointer;
+  }
 
 
   /* ===== CERTIFICATES ===== */
@@ -265,8 +297,6 @@
   .contact-grid{
     display:grid;grid-template-columns:1fr;max-width:760px;margin:0 auto;align-items:start;
   }
-
-
   .contact-info{display:flex;flex-direction:column;gap:0;}
   .contact-item{
     display:flex;flex-direction:column;gap:8px;padding:32px 0;
@@ -283,6 +313,40 @@
   }
   a.contact-item:hover{padding-left:14px;}
   a.contact-item:hover strong{color:var(--gold);}
+  .contact-email-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .contact-email-row strong{overflow-wrap:anywhere;}
+  .copy-button,.modal-close{
+    border:1px solid rgba(200,165,106,.45);background:transparent;color:var(--gold);
+    font:600 .68rem 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;
+    padding:10px 14px;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .copy-button:hover,.modal-close:hover{background:var(--gold);color:var(--bg);border-color:var(--gold);}
+  .copy-status{min-height:1.5em;color:var(--gold);font-size:.78rem;}
+
+  /* ===== PROJECT MODAL ===== */
+  .project-modal[hidden]{display:none;}
+  .project-modal{
+    position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
+    padding:24px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);
+  }
+  .modal-panel{
+    width:min(920px,100%);max-height:min(88vh,900px);overflow-y:auto;position:relative;
+    padding:clamp(28px,5vw,58px);background:var(--panel);border:1px solid rgba(200,165,106,.36);
+    box-shadow:0 24px 80px rgba(0,0,0,.45);overscroll-behavior:contain;
+  }
+  .modal-close{position:absolute;top:18px;right:18px;font-size:1rem;padding:8px 12px;}
+  .modal-panel h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;max-width:740px;margin:14px 0 36px;}
+  .modal-section{padding:24px 0;border-top:1px solid var(--line);}
+  .modal-section h3{font-size:1.45rem;margin-bottom:12px;}
+  .modal-section p,.modal-section li{color:var(--muted);font-size:.95rem;}
+  .modal-section ul{padding-left:20px;display:grid;gap:6px;}
+  .architecture{width:100%;height:auto;display:block;margin-top:18px;color:var(--gold);}
+  .architecture rect,.architecture path,.architecture circle{stroke:currentColor;}
+  .architecture text{fill:var(--ivory);font:500 11px 'Manrope',sans-serif;}
+  .architecture .diagram-caption{fill:var(--muted);font-size:11px;}
+  .modal-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;}
+  .modal-links a{border:1px solid rgba(200,165,106,.4);padding:11px 16px;color:var(--gold);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;}
+  .modal-links a:hover{background:var(--gold);color:var(--bg);}
 
 
   /* ===== FOOTER ===== */
@@ -304,32 +368,149 @@
     section{padding:110px 0;}
     .container{padding:0 28px;}
   }
-  @media (max-width:760px){
-    .navigation-menu{position:static;}
-    .header-container{padding:0 20px;}
+  @media (max-width:1100px) and (min-width:761px){
+    .header-container{padding:0 28px;}
+    .navigation-menu{gap:14px;}
+    .nav-links{gap:16px;}
+    .nav-links a{font-size:.62rem;letter-spacing:.12em;}
+    .language-switcher{gap:6px;padding-left:12px;}
+  }
+  .menu-backdrop[hidden]{display:none;}
+  .menu-backdrop{display:none;}
+  @media (max-width:768px){
+    :root{--header-height:calc(72px + env(safe-area-inset-top));}
+    section,[id]{scroll-margin-top:var(--header-height);}
+    body{min-width:320px;}
+    .site-header{padding-top:0;}
+    .header-container{
+      height:100%;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+    }
     .logo-svg{width:38px;height:38px;}
-    .brand-logo-area{gap:9px;}
+    .brand-logo-area{gap:9px;min-height:44px;}
     .brand-name{font-size:17px;}
     .brand-tagline{font-size:7px;letter-spacing:3px;}
-    .navigation-menu{gap:0;}
-    .language-switcher{gap:5px;padding-left:9px;}
-    .lang-btn{font-size:0.62rem;letter-spacing:0.1em;color:var(--muted);}
+    .navigation-menu{position:static;gap:0;}
+    .language-switcher{gap:2px;padding:0 6px 0 0;border:0;}
+    .lang-btn{
+      display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+      font-size:.65rem;letter-spacing:.08em;color:var(--muted);
+    }
     .lang-divider{color:rgba(255,255,255,0.35);}
     .nav-links{
-      position:fixed;top:0;right:-100%;height:100vh;width:72%;max-width:300px;
-      background:var(--bg);border-left:1px solid var(--line);
+      position:fixed;z-index:1001;top:var(--header-height);right:0;
+      height:calc(100dvh - var(--header-height));width:min(82vw,360px);
+      background:rgba(8,17,31,.94);border-left:1px solid rgba(200,165,106,.22);
+      backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
       flex-direction:column;justify-content:center;align-items:flex-start;
-      padding:48px;gap:34px;transition:right 0.5s var(--ease);
+      padding:28px clamp(24px,8vw,40px) max(28px,env(safe-area-inset-bottom));gap:12px;
+      transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s linear .4s;
     }
-    .nav-links.active{right:0;}
-    .hamburger{display:flex;}
+    .nav-links.active{transform:translateX(0);visibility:visible;transition-delay:0s;}
+    .nav-links a{
+      display:flex;align-items:center;min-height:52px;padding:8px 0;
+      font-size:.8rem;letter-spacing:.18em;
+    }
+    .menu-backdrop{
+      display:block;position:fixed;z-index:999;inset:var(--header-height) 0 0;
+      width:100%;height:calc(100dvh - var(--header-height));border:0;
+      background:rgba(5,7,11,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    }
+    .hamburger{
+      display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+      border:1px solid rgba(200,165,106,.38);
+    }
+    .hamburger span{width:22px;height:1px;background:var(--gold);}
     .hamburger.active span:nth-child(1){transform:translateY(6px) rotate(45deg);}
     .hamburger.active span:nth-child(2){opacity:0;}
     .hamburger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
-    .hero{padding-top:160px;}
-    .hero h1{font-size:2.4rem;}
-    .section-head h2{font-size:2.2rem;}
-    .project-row h3{font-size:1.6rem;}
+    .hero{padding:calc(var(--header-height) + 36px) 0 56px;min-height:100dvh;}
+    .hero h1{font-size:clamp(2rem,8vw,2.7rem);line-height:1.12;margin-bottom:24px;}
+    .hero-eyebrow{gap:12px;margin-bottom:24px;}
+    .hero-eyebrow span{font-size:.68rem;letter-spacing:.16em;}
+    .hero-eyebrow .rule{flex:0 0 36px;}
+    .hero .lead{font-size:16px;line-height:1.65;margin-bottom:30px;}
+    .hero-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .hero-links a{
+      display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 8px;
+      border:1px solid var(--line);font-size:.68rem;letter-spacing:.12em;text-align:center;
+    }
+    .hero-links a::after{display:none;}
+    .hero-links a.download-link{border-color:rgba(200,165,106,.42);}
+    section{padding:76px 0;}
+    .container{
+      padding-left:max(20px,env(safe-area-inset-left));
+      padding-right:max(20px,env(safe-area-inset-right));
+    }
+    .section-head{margin-bottom:36px;}
+    .section-head h2{font-size:clamp(2rem,7vw,2.5rem);line-height:1.05;}
+    .eyebrow{font-size:.68rem;letter-spacing:.18em;margin-bottom:14px;}
+    .about-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:30px;}
+    .about-grid h2{font-size:clamp(2rem,8vw,2.5rem);}
+    .about-text p,.project-desc,.timeline-item p,.modal-section p,.modal-section li{
+      font-size:16px;line-height:1.65;
+    }
+    .about-text .signature-line{margin-top:32px;padding-top:22px;font-size:1.1rem;}
+    .timeline{margin-left:0;padding-left:24px;}
+    .timeline::before{left:4px;}
+    .timeline-item{padding:0 0 32px 18px;}
+    .timeline-item::before{left:-24px;}
+    .timeline-item h3{font-size:clamp(1.5rem,6vw,1.8rem);line-height:1.15;}
+    .timeline-meta{font-size:.65rem;letter-spacing:.13em;overflow-wrap:anywhere;}
+    .skill-row{grid-template-columns:32px minmax(0,1fr);gap:8px 12px;padding:20px 0;}
+    .skill-num{grid-row:1 / span 2;}
+    .skill-cat{font-size:.68rem;letter-spacing:.14em;}
+    .skill-items{grid-column:2;gap:8px 16px;}
+    .skill-items span{font-size:1rem;}
+    .skill-row:hover{padding-left:0;}
+    .project-row{
+      grid-template-columns:32px minmax(0,1fr);gap:8px 12px;padding:20px 0;
+      transform:none;
+    }
+    .project-row:hover{transform:none;}
+    .project-index{grid-row:1 / span 2;}
+    .project-row h3{font-size:clamp(1.45rem,6vw,1.8rem);line-height:1.15;margin-bottom:14px;}
+    .project-tags span{font-size:.62rem;padding:6px 10px;}
+    .project-desc{grid-column:2;align-self:auto;}
+    .cert-row{grid-template-columns:32px minmax(0,1fr);gap:8px 12px;padding:20px 0;}
+    .cert-index{grid-row:1 / span 2;}
+    .cert-meta{font-size:.64rem;letter-spacing:.12em;overflow-wrap:anywhere;}
+    .cert-row h3{font-size:clamp(1.35rem,5.5vw,1.65rem);line-height:1.2;overflow-wrap:anywhere;}
+    .cert-side{grid-column:2;font-size:.68rem;letter-spacing:.1em;overflow-wrap:anywhere;}
+    .cert-row:hover{padding-left:0;}
+    .contact-grid{gap:24px;}
+    .contact-item{padding:20px 0;overflow-wrap:anywhere;}
+    .contact-item strong{font-size:clamp(1.25rem,5vw,1.5rem);overflow-wrap:anywhere;}
+    .contact-item small{font-size:.68rem;letter-spacing:.16em;}
+    .contact-email-row{gap:10px;}
+    .copy-button{min-width:44px;min-height:44px;padding:10px 12px;}
+    .contact-info > a{min-height:64px;}
+    .contact-item > a,.cert-link{display:inline-flex;align-items:center;min-height:44px;}
+    .modal-links{gap:10px;}
+    .modal-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 12px;}
+    .project-modal{padding:0;place-items:stretch;}
+    .modal-panel{
+      width:100%;height:100dvh;max-height:100dvh;padding:22px max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+      border:0;border-top:1px solid rgba(200,165,106,.36);box-shadow:none;
+      overflow-y:auto;overscroll-behavior:contain;
+    }
+    .modal-close{
+      position:sticky;top:max(8px,env(safe-area-inset-top));z-index:2;
+      display:block;margin:0 0 -44px auto;min-width:44px;min-height:44px;
+      background:rgba(8,17,31,.92);backdrop-filter:blur(12px);
+    }
+    .modal-panel > .eyebrow{margin-top:8px;}
+    .modal-panel h2{font-size:clamp(1.8rem,7vw,2.35rem);margin:14px 0 26px;padding-right:12px;}
+    .modal-section{padding:20px 0;}
+    .modal-section h3{font-size:1.3rem;line-height:1.15;}
+    .architecture{max-width:100%;margin-top:14px;}
+    .architecture text{font-size:13px;}
+    footer{
+      padding:32px max(20px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+      font-size:.62rem;letter-spacing:.14em;
+    }
+    a:active,button:active{transform:scale(.98);}
+    .hamburger:active,.lang-btn:active,.modal-close:active{transform:scale(.94);}
+    .copy-button:active,.modal-links a:active{background:var(--gold);color:var(--bg);}
   }
 </style>
 </head>
@@ -365,6 +546,7 @@
     <nav class="navigation-menu">
       <ul class="nav-links" id="navLinks">
         <li><a href="#about" class="nav-link" data-i18n="nav.about">Hakkımda</a></li>
+        <li><a href="#journey" class="nav-link" data-i18n="nav.journey">Eğitim &amp; Yolculuk</a></li>
         <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Yetkinlikler</a></li>
         <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projeler</a></li>
         <li><a href="#certificates" class="nav-link" data-i18n="nav.certificates">Sertifikalar</a></li>
@@ -378,9 +560,10 @@
         <button type="button" class="lang-btn" data-lang="de">DE</button>
       </div>
     </nav>
-    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Menüyü aç/kapat" data-i18n-aria="a11y.menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
+<button type="button" class="menu-backdrop" id="menuBackdrop" aria-label="Menüyü kapat" data-i18n-aria="a11y.closeMenu" hidden></button>
 
 
 <!-- ===== HERO ===== -->
@@ -388,13 +571,15 @@
   <div class="container">
     <div class="hero-eyebrow reveal visible">
       <span class="rule"></span>
-      <span data-i18n="hero.eyebrow">Electrical and Electronics Engineer</span>
+      <span data-i18n="hero.eyebrow">ELEKTRİK VE ELEKTRONİK MÜHENDİSİ</span>
     </div>
     <h1 class="reveal visible" data-i18n="hero.title">Geleceğin Teknolojilerini <em>Şekillendiren</em><br>Mühendislik Çözümleri.</h1>
     <p class="lead reveal visible" data-i18n="hero.lead">İstanbul'da yaşayan; gömülü sistemler, devre tasarımı ve yazılım geliştirme odaklı projeler üreten teknoloji araştırmacısı.</p>
     <div class="hero-links reveal visible">
       <a href="mailto:brhmrezan@gmail.com" data-i18n="hero.email">E-posta</a>
-      <a href="https://www.linkedin.com/in/i̇brahimrezan" target="_blank">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/ibrahimrezan" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/brhmrezan-svg" target="_blank" rel="noopener">GitHub</a>
+      <a href="cv.pdf" download class="download-link" data-i18n="hero.cv">CV İndir</a>
       <a href="#contact" data-i18n="hero.contact">İletişim</a>
       <a href="#projects" data-i18n="hero.projectsLink">Projeler</a>
     </div>
@@ -416,6 +601,34 @@
         <p data-i18n="about.p3">Havacılık ve savunma sanayii alanındaki teknolojik gelişmeleri — <strong>TUSAŞ, ASELSAN</strong> ve benzeri kurumların çalışmalarını — yakından takip ediyorum. Teknoloji kamplarına ve araştırma programlarına katılarak, mühendislik vizyonumu somut projeler üzerinden sürekli güncelliyorum.</p>
         <div class="signature-line" data-i18n="about.signature">"Detayda disiplin, bütünde vizyon."</div>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== JOURNEY ===== -->
+<section class="journey" id="journey">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="journey.eyebrow">Eğitim &amp; Yolculuk</span>
+      <h2 data-i18n="journey.title">Mühendislik Yolculuğu</h2>
+    </div>
+    <div class="timeline">
+      <article class="timeline-item reveal">
+        <span class="timeline-meta" data-i18n="journey.universityMeta">[Yıl aralığı]</span>
+        <h3 data-i18n="journey.universityTitle">[Üniversite] · [Bölüm]</h3>
+        <p data-i18n="journey.universityDesc">Üniversite eğitimi bilgileri eklenecek.</p>
+      </article>
+      <article class="timeline-item reveal">
+        <span class="timeline-meta" data-i18n="journey.tubitakMeta">Araştırma · TÜBİTAK 2209-A</span>
+        <h3 data-i18n="journey.tubitakTitle">Akıllı Soğuk Zincir Kapsülü</h3>
+        <p data-i18n="journey.tubitakDesc">Tıbbi ürünlerin taşınması için IoT tabanlı izleme sistemi araştırma ve geliştirme süreci.</p>
+      </article>
+      <article class="timeline-item reveal">
+        <span class="timeline-meta" data-i18n="journey.academyMeta">Programlar · Savunma Sanayii Akademisi</span>
+        <h3 data-i18n="journey.academyTitle">Yetkinlik ve Kariyer Programları</h3>
+        <p data-i18n="journey.academyDesc">Milli Yetkinlik Hamlesi kapsamındaki eğitim ve gelişim programları.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -450,6 +663,15 @@
           <span data-i18n="skills.item4">Gömülü Sistemler</span><span data-i18n="skills.item5">Devre Tasarımı</span>
         </div>
       </div>
+      <div class="skill-row reveal">
+        <span class="skill-num">04</span>
+        <span class="skill-cat" data-i18n="skills.cat4">Araçlar &amp; Diller</span>
+        <div class="skill-items">
+          <span>Git / GitHub</span><span>Tinkercad</span><span>VS Code</span>
+          <span data-i18n="skills.languages">Türkçe · İngilizce · Almanca</span>
+          <span data-i18n="skills.levels">Dil seviyeleri eklenecek</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -464,7 +686,7 @@
     </div>
 
 
-    <div class="project-row reveal">
+    <button type="button" class="project-row reveal" data-project="cold-chain" aria-haspopup="dialog">
       <span class="project-index">01</span>
       <div>
         <h3 data-i18n="projects.p1title">Tıbbi Acil Malzeme ve Kan Nakli İçin IoT Tabanlı Akıllı Soğuk Zincir Kapsülü</h3>
@@ -473,10 +695,9 @@
         </div>
       </div>
       <p class="project-desc" data-i18n="projects.p1desc">TÜBİTAK 2209-A kapsamında geliştirilen, kan ürünleri ve tıbbi acil malzemelerin nakli sırasında sıcaklık ve ortam koşullarını IoT sensörleriyle gerçek zamanlı izleyerek soğuk zincir güvenliğini sağlayan akıllı kapsül sistemi.</p>
-    </div>
+    </button>
 
-
-    <div class="project-row reveal">
+    <button type="button" class="project-row reveal" data-project="distance-alarm" aria-haspopup="dialog">
       <span class="project-index">02</span>
       <div>
         <h3 data-i18n="projects.p2title">Arduino Tabanlı Akıllı Mesafe Alarm Sistemi</h3>
@@ -485,10 +706,9 @@
         </div>
       </div>
       <p class="project-desc" data-i18n="projects.p2desc">HC-SR04 ultrasonik sensör, LDR ve TMP36 entegrasyonuyla donatılmış, Tinkercad ortamında simüle edilen akıllı mesafe algılama ve uyarı sistemi.</p>
-    </div>
+    </button>
 
-
-    <div class="project-row reveal">
+    <button type="button" class="project-row reveal" data-project="research" aria-haspopup="dialog">
       <span class="project-index">03</span>
       <div>
         <h3 data-i18n="projects.p3title">Teknoloji ve Ar-Ge Çalışmaları</h3>
@@ -497,9 +717,42 @@
         </div>
       </div>
       <p class="project-desc" data-i18n="projects.p3desc">Teknoloji zirveleri, araştırma programları ve yetkinlik geliştirme kampları kapsamında yürütülen, küresel ürün geliştirme süreçlerine odaklanan akademik ve vizyoner çalışmalar.</p>
-    </div>
+    </button>
   </div>
 </section>
+
+
+<div class="project-modal" id="projectModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalProblem">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Kapat" data-i18n="modal.close" data-i18n-aria="a11y.close">Kapat</button>
+    <span class="eyebrow" data-i18n="modal.eyebrow">Vaka Analizi</span>
+    <h2 id="modalTitle"></h2>
+    <section class="modal-section">
+      <h3 data-i18n="modal.problemHeading">Problem Tanımı</h3>
+      <p id="modalProblem"></p>
+    </section>
+    <section class="modal-section">
+      <h3 data-i18n="modal.architectureHeading">Sistem Mimarisi</h3>
+      <p id="modalArchitectureText"></p>
+      <svg class="architecture" id="modalDiagram" viewBox="0 0 760 150" role="img" aria-labelledby="diagramTitle diagramDescription" xmlns="http://www.w3.org/2000/svg">
+        <title id="diagramTitle"></title><desc id="diagramDescription"></desc>
+        <g id="diagramContent"></g>
+      </svg>
+    </section>
+    <section class="modal-section">
+      <h3 data-i18n="modal.componentsHeading">Donanım &amp; Yazılım Bileşenleri</h3>
+      <ul id="modalComponents"></ul>
+    </section>
+    <section class="modal-section">
+      <h3 data-i18n="modal.outcomesHeading">Elde Edilen Çıktılar</h3>
+      <p id="modalOutcomes"></p>
+      <div class="modal-links">
+        <a id="modalRepo" href="https://github.com/brhmrezan-svg?tab=repositories" target="_blank" rel="noopener" data-i18n="modal.github">GitHub Depoları</a>
+        <a id="modalResource" href="https://www.tinkercad.com/" target="_blank" rel="noopener" data-i18n="modal.resource">Tinkercad / Teknik Doküman</a>
+      </div>
+    </section>
+  </div>
+</div>
 
 
 <!-- ===== CERTIFICATES ===== -->
@@ -558,13 +811,26 @@
     </div>
     <div class="contact-grid">
       <div class="contact-info reveal">
-        <a class="contact-item" href="mailto:brhmrezan@gmail.com" target="_blank">
+        <div class="contact-item">
           <small data-i18n="contact.email">E-posta</small>
-          <strong>brhmrezan@gmail.com</strong>
-        </a>
-        <a class="contact-item" href="https://www.linkedin.com/in/i̇brahimrezan" target="_blank">
+          <div class="contact-email-row">
+            <strong>brhmrezan@gmail.com</strong>
+            <button type="button" class="copy-button" id="copyEmail" data-i18n="contact.copy" aria-label="E-posta adresini kopyala" data-i18n-aria="a11y.copyEmail">Kopyala</button>
+          </div>
+          <a href="mailto:brhmrezan@gmail.com">E-posta gönder →</a>
+          <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+        </div>
+        <a class="contact-item" href="https://www.linkedin.com/in/ibrahimrezan" target="_blank" rel="noopener">
           <small>LinkedIn</small>
-          <strong>linkedin.com/in/i̇brahimrezan</strong>
+          <strong>linkedin.com/in/ibrahimrezan</strong>
+        </a>
+        <a class="contact-item" href="https://github.com/brhmrezan-svg" target="_blank" rel="noopener">
+          <small>GitHub</small>
+          <strong>github.com/brhmrezan-svg</strong>
+        </a>
+        <a class="contact-item" href="cv.pdf" download>
+          <small data-i18n="contact.cvLabel">CV / Lebenslauf</small>
+          <strong data-i18n="hero.cv">CV İndir</strong>
         </a>
         <div class="contact-item">
           <small data-i18n="contact.location">Lokasyon</small>
@@ -586,14 +852,16 @@
   const translations = {
     tr: {
       "nav.about": "Hakkımda",
+      "nav.journey": "Yolculuk",
       "nav.skills": "Yetkinlikler",
       "nav.projects": "Projeler",
       "nav.certificates": "Sertifikalar",
       "nav.contact": "İletişim",
-      "hero.eyebrow": "Electrical and Electronics Engineer",
+      "hero.eyebrow": "ELEKTRİK VE ELEKTRONİK MÜHENDİSİ",
       "hero.title": "Geleceğin Teknolojilerini <em>Şekillendiren</em><br>Mühendislik Çözümleri.",
       "hero.lead": "İstanbul'da yaşayan; gömülü sistemler, devre tasarımı ve yazılım geliştirme odaklı projeler üreten teknoloji araştırmacısı.",
       "hero.email": "E-posta",
+      "hero.cv": "CV İndir",
       "hero.contact": "İletişim",
       "hero.projectsLink": "Projeler",
       "about.eyebrow": "Hakkımda",
@@ -602,11 +870,25 @@
       "about.p2": "Devre tasarımı süreçlerinde, sensör entegrasyonundan sistem davranışının simülasyon ortamında doğrulanmasına kadar olan bütün aşamalarla ilgileniyorum. Tinkercad üzerinde geliştirdiğim prototipler, fikrin çalışan bir sisteme dönüşmesindeki ara adımları görünür kılıyor.",
       "about.p3": "Havacılık ve savunma sanayii alanındaki teknolojik gelişmeleri — <strong>TUSAŞ, ASELSAN</strong> ve benzeri kurumların çalışmalarını — yakından takip ediyorum. Teknoloji kamplarına ve araştırma programlarına katılarak, mühendislik vizyonumu somut projeler üzerinden sürekli güncelliyorum.",
       "about.signature": "\u201CDetayda disiplin, bütünde vizyon.\u201D",
+      "journey.eyebrow": "Eğitim &amp; Yolculuk",
+      "journey.title": "Mühendislik Yolculuğu",
+      "journey.universityMeta": "[Yıl aralığı]",
+      "journey.universityTitle": "[Üniversite] · [Bölüm]",
+      "journey.universityDesc": "Üniversite eğitimi bilgileri eklenecek.",
+      "journey.tubitakMeta": "Araştırma · TÜBİTAK 2209-A",
+      "journey.tubitakTitle": "Akıllı Soğuk Zincir Kapsülü",
+      "journey.tubitakDesc": "Tıbbi ürünlerin taşınması için IoT tabanlı izleme sistemi araştırma ve geliştirme süreci.",
+      "journey.academyMeta": "Programlar · Savunma Sanayii Akademisi",
+      "journey.academyTitle": "Yetkinlik ve Kariyer Programları",
+      "journey.academyDesc": "Milli Yetkinlik Hamlesi kapsamındaki eğitim ve gelişim programları.",
       "skills.eyebrow": "Yetkinlikler",
       "skills.title": "Teknik Donanım",
       "skills.cat1": "Yazılım",
       "skills.cat2": "Donanım",
       "skills.cat3": "Alanlar",
+      "skills.cat4": "Araçlar &amp; Diller",
+      "skills.languages": "Türkçe · İngilizce · Almanca",
+      "skills.levels": "Dil seviyeleri eklenecek",
       "skills.item1": "Arduino Mimarisi",
       "skills.item2": "Tinkercad Simülasyonları",
       "skills.item3": "Sensör Entegrasyonu — HC-SR04, LDR, TMP36",
@@ -641,18 +923,38 @@
       "contact.eyebrow": "İletişim",
       "contact.title": "Birlikte Çalışalım",
       "contact.email": "E-posta",
-      "contact.location": "Lokasyon"
+      "contact.copy": "Kopyala",
+      "contact.copied": "Kopyalandı",
+      "contact.copyError": "Kopyalama başarısız oldu",
+      "contact.cvLabel": "Özgeçmiş",
+      "contact.location": "Lokasyon",
+      "a11y.copyEmail": "E-posta adresini kopyala",
+      "a11y.close": "Kapat",
+      "a11y.menu": "Menüyü aç/kapat",
+      "a11y.closeMenu": "Menüyü kapat",
+      "modal.close": "Kapat",
+      "modal.eyebrow": "Vaka Analizi",
+      "modal.problemHeading": "Problem Tanımı",
+      "modal.architectureHeading": "Sistem Mimarisi",
+      "modal.componentsHeading": "Donanım &amp; Yazılım Bileşenleri",
+      "modal.outcomesHeading": "Elde Edilen Çıktılar",
+      "modal.github": "GitHub Depoları",
+      "modal.resource": "Simülasyon / Teknik Doküman",
+      "modal.open": "Proje detaylarını aç",
+      "modal.diagram": "Sistem mimarisi blok diyagramı"
     },
     en: {
       "nav.about": "About",
+      "nav.journey": "Journey",
       "nav.skills": "Skills",
       "nav.projects": "Projects",
       "nav.certificates": "Certificates",
       "nav.contact": "Contact",
-      "hero.eyebrow": "Electrical and Electronics Engineer",
+      "hero.eyebrow": "ELECTRICAL AND ELECTRONICS ENGINEER",
       "hero.title": "Engineering Solutions <em>Shaping</em><br>the Technologies of Tomorrow.",
       "hero.lead": "Based in Istanbul; a technology researcher building projects focused on embedded systems, circuit design and software development.",
       "hero.email": "Email",
+      "hero.cv": "Download CV",
       "hero.contact": "Contact",
       "hero.projectsLink": "Projects",
       "about.eyebrow": "About",
@@ -661,11 +963,25 @@
       "about.p2": "In circuit design processes, I focus on every stage from sensor integration to verifying system behavior within a simulation environment. The prototypes I build on Tinkercad make visible the intermediate steps between an idea and a working system.",
       "about.p3": "I closely follow technological developments in aerospace and defense — including the work of institutions such as <strong>TUSAŞ and ASELSAN</strong>. By taking part in technology camps and research programs, I continuously refine my engineering vision through concrete projects.",
       "about.signature": "\u201CDiscipline in detail, vision in the whole.\u201D",
+      "journey.eyebrow": "Education &amp; Journey",
+      "journey.title": "Engineering Journey",
+      "journey.universityMeta": "[Years]",
+      "journey.universityTitle": "[University] · [Department]",
+      "journey.universityDesc": "University education details to be added.",
+      "journey.tubitakMeta": "Research · TÜBİTAK 2209-A",
+      "journey.tubitakTitle": "Smart Cold-Chain Capsule",
+      "journey.tubitakDesc": "Research and development of an IoT-based monitoring system for medical transport.",
+      "journey.academyMeta": "Programs · Defense Industry Academy",
+      "journey.academyTitle": "Competency &amp; Career Programs",
+      "journey.academyDesc": "Training and development programs within the National Competency Initiative.",
       "skills.eyebrow": "Skills",
       "skills.title": "Technical Toolkit",
       "skills.cat1": "Software",
       "skills.cat2": "Hardware",
       "skills.cat3": "Focus Areas",
+      "skills.cat4": "Tools &amp; Languages",
+      "skills.languages": "Turkish · English · German",
+      "skills.levels": "Proficiency levels to be added",
       "skills.item1": "Arduino Architecture",
       "skills.item2": "Tinkercad Simulations",
       "skills.item3": "Sensor Integration — HC-SR04, LDR, TMP36",
@@ -700,18 +1016,38 @@
       "contact.eyebrow": "Contact",
       "contact.title": "Let's Work Together",
       "contact.email": "Email",
-      "contact.location": "Location"
+      "contact.copy": "Copy",
+      "contact.copied": "Copied",
+      "contact.copyError": "Copy failed",
+      "contact.cvLabel": "Résumé",
+      "contact.location": "Location",
+      "a11y.copyEmail": "Copy email address",
+      "a11y.close": "Close",
+      "a11y.menu": "Toggle menu",
+      "a11y.closeMenu": "Close menu",
+      "modal.close": "Close",
+      "modal.eyebrow": "Case Study",
+      "modal.problemHeading": "Problem Statement",
+      "modal.architectureHeading": "System Architecture",
+      "modal.componentsHeading": "Hardware &amp; Software Components",
+      "modal.outcomesHeading": "Outcomes",
+      "modal.github": "GitHub Repositories",
+      "modal.resource": "Simulation / Technical Document",
+      "modal.open": "Open project details",
+      "modal.diagram": "System architecture block diagram"
     },
     de: {
       "nav.about": "Über mich",
+      "nav.journey": "Werdegang",
       "nav.skills": "Kompetenzen",
       "nav.projects": "Projekte",
       "nav.certificates": "Zertifikate",
       "nav.contact": "Kontakt",
-      "hero.eyebrow": "Elektro- und Elektronikingenieur",
+      "hero.eyebrow": "ELEKTRO- UND ELEKTRONIKINGENIEUR",
       "hero.title": "Ingenieurlösungen, die <em>die Technologien</em><br>von morgen prägen.",
       "hero.lead": "Lebt in Istanbul; ein Technologieforscher, der Projekte mit Schwerpunkt auf eingebetteten Systemen, Schaltungsdesign und Softwareentwicklung realisiert.",
       "hero.email": "E-Mail",
+      "hero.cv": "Lebenslauf",
       "hero.contact": "Kontakt",
       "hero.projectsLink": "Projekte",
       "about.eyebrow": "Über mich",
@@ -720,11 +1056,25 @@
       "about.p2": "Im Bereich Schaltungsdesign befasse ich mich mit allen Schritten — von der Sensorintegration bis zur Verifikation des Systemverhaltens in einer Simulationsumgebung. Die auf Tinkercad entwickelten Prototypen machen die Zwischenschritte vom Konzept zum funktionierenden System sichtbar.",
       "about.p3": "Ich verfolge aufmerksam technologische Entwicklungen in der Luft- und Raumfahrt- sowie Verteidigungsindustrie — darunter die Arbeiten von Institutionen wie <strong>TUSAŞ und ASELSAN</strong>. Durch die Teilnahme an Technologie-Camps und Forschungsprogrammen schärfe ich meine ingenieurtechnische Vision fortlaufend anhand konkreter Projekte.",
       "about.signature": "\u201CDisziplin im Detail, Vision im Ganzen.\u201D",
+      "journey.eyebrow": "Ausbildung &amp; Werdegang",
+      "journey.title": "Ingenieurischer Werdegang",
+      "journey.universityMeta": "[Zeitraum]",
+      "journey.universityTitle": "[Universität] · [Studiengang]",
+      "journey.universityDesc": "Angaben zur Hochschulausbildung folgen.",
+      "journey.tubitakMeta": "Forschung · TÜBİTAK 2209-A",
+      "journey.tubitakTitle": "Intelligente Kühlkettenkapsel",
+      "journey.tubitakDesc": "Forschung und Entwicklung eines IoT-basierten Überwachungssystems für den Transport medizinischer Güter.",
+      "journey.academyMeta": "Programme · Akademie der Verteidigungsindustrie",
+      "journey.academyTitle": "Kompetenz- und Karriereprogramme",
+      "journey.academyDesc": "Ausbildungs- und Entwicklungsprogramme im Rahmen der Nationalen Kompetenzinitiative.",
       "skills.eyebrow": "Kompetenzen",
       "skills.title": "Technisches Profil",
       "skills.cat1": "Software",
       "skills.cat2": "Hardware",
       "skills.cat3": "Schwerpunkte",
+      "skills.cat4": "Werkzeuge &amp; Sprachen",
+      "skills.languages": "Türkisch · Englisch · Deutsch",
+      "skills.levels": "Sprachniveaus folgen",
       "skills.item1": "Arduino-Architektur",
       "skills.item2": "Tinkercad-Simulationen",
       "skills.item3": "Sensorintegration — HC-SR04, LDR, TMP36",
@@ -759,12 +1109,129 @@
       "contact.eyebrow": "Kontakt",
       "contact.title": "Lassen Sie uns zusammenarbeiten",
       "contact.email": "E-Mail",
-      "contact.location": "Standort"
+      "contact.copy": "Kopieren",
+      "contact.copied": "Kopiert",
+      "contact.copyError": "Kopieren fehlgeschlagen",
+      "contact.cvLabel": "Lebenslauf",
+      "contact.location": "Standort",
+      "a11y.copyEmail": "E-Mail-Adresse kopieren",
+      "a11y.close": "Schließen",
+      "a11y.menu": "Menü umschalten",
+      "a11y.closeMenu": "Menü schließen",
+      "modal.close": "Schließen",
+      "modal.eyebrow": "Fallstudie",
+      "modal.problemHeading": "Problemstellung",
+      "modal.architectureHeading": "Systemarchitektur",
+      "modal.componentsHeading": "Hardware- &amp; Softwarekomponenten",
+      "modal.outcomesHeading": "Ergebnisse",
+      "modal.github": "GitHub-Repositories",
+      "modal.resource": "Simulation / Technische Dokumentation",
+      "modal.open": "Projektdetails öffnen",
+      "modal.diagram": "Blockdiagramm der Systemarchitektur"
     }
   };
 
+  const projectStudies = {
+    "cold-chain": {
+      titleKey: "projects.p1title",
+      resource: "https://www.tinkercad.com/",
+      details: {
+        tr: {
+          problem: "Kan ürünleri ve tıbbi acil malzemeler taşınırken sıcaklık ile ortam koşullarının korunması ve izlenmesi gerekir.",
+          architecture: "Sensör verileri mikrodenetleyicide işlenir; IoT bağlantısı üzerinden uzaktaki izleme ve uyarı katmanına aktarılır.",
+          components: ["Sıcaklık ve ortam sensörleri", "IoT bağlantılı mikrodenetleyici", "Telemetri ve izleme arayüzü", "Gömülü yazılım / veri aktarımı"],
+          outcomes: "Soğuk zincir koşullarını izlemeye yönelik sensör → kontrolcü → uzaktan izleme akışı ve sistem mimarisi."
+        },
+        en: {
+          problem: "Blood products and emergency medical supplies need controlled transport conditions with temperature and ambient conditions monitored.",
+          architecture: "Sensor readings are processed by a microcontroller and sent over an IoT connection to a remote monitoring and alert layer.",
+          components: ["Temperature and ambient sensors", "IoT-enabled microcontroller", "Telemetry and monitoring interface", "Embedded software / data transfer"],
+          outcomes: "A sensor → controller → remote monitoring flow and system architecture for cold-chain condition tracking."
+        },
+        de: {
+          problem: "Blutprodukte und medizinische Notfallgüter benötigen kontrollierte Transportbedingungen mit überwachter Temperatur und Umgebung.",
+          architecture: "Sensordaten werden von einem Mikrocontroller verarbeitet und über eine IoT-Verbindung an eine Fernüberwachungs- und Alarmschicht übertragen.",
+          components: ["Temperatur- und Umgebungssensoren", "IoT-fähiger Mikrocontroller", "Telemetrie- und Überwachungsoberfläche", "Embedded Software / Datenübertragung"],
+          outcomes: "Ein Sensor → Controller → Fernüberwachung-Ablauf und eine Systemarchitektur zur Überwachung der Kühlkettenbedingungen."
+        },
+        diagram: {
+          tr: ["Sıcaklık / ortam sensörleri", "IoT mikrodenetleyici", "Uzaktan izleme / uyarı"],
+          en: ["Temperature / ambient sensors", "IoT microcontroller", "Remote monitoring / alerts"],
+          de: ["Temperatur- / Umgebungssensoren", "IoT-Mikrocontroller", "Fernüberwachung / Alarm"]
+        }
+      }
+    },
+    "distance-alarm": {
+      titleKey: "projects.p2title",
+      resource: "https://www.tinkercad.com/",
+      details: {
+        tr: {
+          problem: "Yakındaki engellerin ve çevresel sensör değerlerinin algılanarak kullanıcıya anlaşılır bir uyarı verilmesi gerekir.",
+          architecture: "HC-SR04, LDR ve TMP36 ölçümleri Arduino tarafından okunur; eşik koşullarına göre buzzer ve LED ile uyarı üretilir.",
+          components: ["HC-SR04 ultrasonik mesafe sensörü", "LDR ışık sensörü ve TMP36 sıcaklık sensörü", "Arduino uyumlu mikrodenetleyici", "C/C++ ve Tinkercad simülasyonu"],
+          outcomes: "Birden fazla sensörü birleştiren ve mesafe algılama ile uyarı çıktısını simülasyonda doğrulayan prototip."
+        },
+        en: {
+          problem: "Nearby obstacles and environmental sensor readings need to be detected and translated into a clear user alert.",
+          architecture: "The Arduino reads HC-SR04, LDR and TMP36 measurements, then drives buzzer and LED alerts when conditions are met.",
+          components: ["HC-SR04 ultrasonic distance sensor", "LDR light sensor and TMP36 temperature sensor", "Arduino-compatible microcontroller", "C/C++ and Tinkercad simulation"],
+          outcomes: "A multi-sensor prototype simulated to validate distance detection and alert output."
+        },
+        de: {
+          problem: "Nahe Hindernisse und Umgebungswerte sollen erkannt und in eine verständliche Warnung umgesetzt werden.",
+          architecture: "Der Arduino liest HC-SR04-, LDR- und TMP36-Messwerte und steuert bei erfüllten Bedingungen akustische und optische Warnsignale.",
+          components: ["HC-SR04-Ultraschall-Abstandssensor", "LDR-Lichtsensor und TMP36-Temperatursensor", "Arduino-kompatibler Mikrocontroller", "C/C++ und Tinkercad-Simulation"],
+          outcomes: "Ein Mehrsensor-Prototyp zur Simulation und Überprüfung von Abstandserkennung und Warnsignal."
+        },
+        diagram: {
+          tr: ["HC-SR04 / LDR / TMP36", "Arduino", "Buzzer / LED uyarısı"],
+          en: ["HC-SR04 / LDR / TMP36", "Arduino", "Buzzer / LED alert"],
+          de: ["HC-SR04 / LDR / TMP36", "Arduino", "Summer / LED-Warnung"]
+        }
+      }
+    },
+    research: {
+      titleKey: "projects.p3title",
+      resource: "https://www.tinkercad.com/",
+      details: {
+        tr: {
+          problem: "Teknoloji ve Ar-Ge alanındaki yeni yaklaşımları somut mühendislik çalışmalarına dönüştürmek.",
+          architecture: "Araştırma ve öğrenme, prototipleme ve değerlendirme adımlarıyla birbirine bağlanır.",
+          components: ["Araştırma ve teknik dokümantasyon", "Prototipleme araçları", "Ürün geliştirme yaklaşımı"],
+          outcomes: "Teknoloji programları ve Ar-Ge çalışmaları üzerinden sürdürülen araştırma ve yetkinlik geliştirme."
+        },
+        en: {
+          problem: "Translate emerging technology and R&D approaches into concrete engineering work.",
+          architecture: "Research and learning connect to prototyping and evaluation in an iterative workflow.",
+          components: ["Research and technical documentation", "Prototyping tools", "Product development methods"],
+          outcomes: "Ongoing research and skills development through technology programs and R&D work."
+        },
+        de: {
+          problem: "Neue Ansätze aus Technologie und Forschung in konkrete Ingenieurarbeit überführen.",
+          architecture: "Recherche und Lernen werden in einem iterativen Ablauf mit Prototyping und Bewertung verbunden.",
+          components: ["Recherche und technische Dokumentation", "Prototyping-Werkzeuge", "Methoden der Produktentwicklung"],
+          outcomes: "Fortlaufende Forschung und Kompetenzentwicklung durch Technologieprogramme und F&E-Arbeiten."
+        },
+        diagram: {
+          tr: ["Araştırma", "Prototipleme", "Değerlendirme"],
+          en: ["Research", "Prototyping", "Evaluation"],
+          de: ["Recherche", "Prototyping", "Bewertung"]
+        }
+      }
+    }
+  };
+
+  let currentLanguage = "tr";
+  const projectModal = document.getElementById("projectModal");
+  const modalPanel = projectModal.querySelector(".modal-panel");
+  const modalClose = document.getElementById("modalClose");
+  let lastProjectTrigger = null;
+  let activeProjectId = null;
+
 
   function applyLanguage(lang) {
+    if (!translations[lang]) return;
+    currentLanguage = lang;
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       const value = translations[lang] && translations[lang][key];
@@ -772,6 +1239,15 @@
         el.innerHTML = value;
       }
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const value = translations[lang][el.getAttribute('data-i18n-aria')];
+      if (value !== undefined) el.setAttribute('aria-label', value);
+    });
+    document.querySelectorAll('[data-project]').forEach(button => {
+      const title = button.querySelector('h3').textContent.trim();
+      button.setAttribute('aria-label', `${title} — ${translations[lang]["modal.open"]}`);
+    });
+    if (activeProjectId) updateProjectModal();
     document.documentElement.setAttribute('lang', lang);
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
@@ -795,15 +1271,169 @@
   // Hamburger menu
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('navLinks');
+  const menuBackdrop = document.getElementById('menuBackdrop');
+  let menuScrollY = 0;
+  function setMenuOpen(isOpen) {
+    if (isOpen === navLinks.classList.contains('active')) return;
+    if (isOpen) {
+      menuScrollY = window.scrollY;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${menuScrollY}px`;
+      document.body.style.width = '100%';
+    } else {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      window.scrollTo(0, menuScrollY);
+    }
+    navLinks.classList.toggle('active', isOpen);
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+    menuBackdrop.hidden = !isOpen;
+    document.body.classList.toggle('menu-open', isOpen);
+  }
   hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    hamburger.classList.toggle('active');
+    const isOpening = !navLinks.classList.contains('active');
+    setMenuOpen(isOpening);
+    if (isOpening) navLinks.querySelector('a').focus();
+  });
+  menuBackdrop.addEventListener('click', () => {
+    setMenuOpen(false);
+    hamburger.focus();
   });
   document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
-      hamburger.classList.remove('active');
+      const wasOpen = navLinks.classList.contains('active');
+      setMenuOpen(false);
+      if (wasOpen) hamburger.focus();
     });
+  });
+
+  function renderDiagram(labels) {
+    const group = document.getElementById("diagramContent");
+    const diagram = document.getElementById("modalDiagram");
+    const namespace = "http://www.w3.org/2000/svg";
+    const compact = window.matchMedia("(max-width: 480px)").matches;
+    const positions = compact ? [8, 128, 248] : [34, 34, 34];
+    const boxWidth = compact ? 320 : 210;
+    const boxHeight = compact ? 74 : 82;
+    diagram.setAttribute("viewBox", compact ? "0 0 360 330" : "0 0 760 150");
+    group.replaceChildren();
+    labels.forEach((label, index) => {
+      if (index > 0) {
+        const line = document.createElementNS(namespace, "path");
+        const path = compact
+          ? `M 180 ${positions[index - 1] + boxHeight} V ${positions[index] - 12} m -7 -8 7 8 7 -8`
+          : `M ${[230, 485][index - 1] + 8} 75 H ${[275, 530][index - 1] - 9} m -8 -7 8 7 -8 7`;
+        line.setAttribute("d", path);
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke-width", "1.5");
+        group.append(line);
+      }
+      const box = document.createElementNS(namespace, "rect");
+      box.setAttribute("x", compact ? "20" : [20, 275, 530][index]);
+      box.setAttribute("y", compact ? positions[index] : "34");
+      box.setAttribute("width", boxWidth);
+      box.setAttribute("height", boxHeight);
+      box.setAttribute("rx", "2");
+      box.setAttribute("fill", "rgba(5,7,11,.35)");
+      box.setAttribute("stroke-width", "1");
+      group.append(box);
+      const text = document.createElementNS(namespace, "text");
+      text.setAttribute("x", compact ? "180" : [125, 380, 635][index]);
+      text.setAttribute("y", compact ? positions[index] + 43 : "79");
+      text.setAttribute("text-anchor", "middle");
+      text.textContent = label;
+      group.append(text);
+    });
+  }
+
+  function updateProjectModal() {
+    const project = projectStudies[activeProjectId];
+    if (!project) return;
+    const details = project.details[currentLanguage];
+    const diagramLabels = project.details.diagram[currentLanguage];
+    document.getElementById("modalTitle").textContent = translations[currentLanguage][project.titleKey];
+    document.getElementById("modalProblem").textContent = details.problem;
+    document.getElementById("modalArchitectureText").textContent = details.architecture;
+    document.getElementById("modalOutcomes").textContent = details.outcomes;
+    document.getElementById("diagramTitle").textContent = translations[currentLanguage][project.titleKey];
+    document.getElementById("diagramDescription").textContent =
+      `${translations[currentLanguage]["modal.diagram"]}: ${diagramLabels.join(" → ")}`;
+    document.getElementById("modalComponents").replaceChildren(
+      ...details.components.map(component => {
+        const item = document.createElement("li");
+        item.textContent = component;
+        return item;
+      })
+    );
+    document.getElementById("modalResource").href = project.resource;
+    renderDiagram(diagramLabels);
+  }
+
+  function openProject(button) {
+    if (!projectStudies[button.dataset.project]) return;
+    activeProjectId = button.dataset.project;
+    lastProjectTrigger = button;
+    updateProjectModal();
+    projectModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalClose.focus();
+  }
+
+  function closeProject() {
+    if (projectModal.hidden) return;
+    projectModal.hidden = true;
+    activeProjectId = null;
+    document.body.style.overflow = "";
+    if (lastProjectTrigger) lastProjectTrigger.focus();
+  }
+
+  document.querySelectorAll('[data-project]').forEach(button => {
+    button.addEventListener('click', () => openProject(button));
+  });
+  modalClose.addEventListener('click', closeProject);
+  projectModal.addEventListener('click', event => {
+    if (event.target === projectModal) closeProject();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === "Escape" && navLinks.classList.contains('active')) {
+      setMenuOpen(false);
+      hamburger.focus();
+      return;
+    }
+    if (projectModal.hidden) return;
+    if (event.key === "Escape") {
+      closeProject();
+      return;
+    }
+    if (event.key === "Tab") {
+      const focusable = [...modalPanel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768 && navLinks.classList.contains('active')) setMenuOpen(false);
+    if (activeProjectId) updateProjectModal();
+  });
+
+  document.getElementById("copyEmail").addEventListener("click", async () => {
+    const status = document.getElementById("copyStatus");
+    try {
+      await navigator.clipboard.writeText("brhmrezan@gmail.com");
+      status.textContent = translations[currentLanguage]["contact.copied"];
+    } catch {
+      status.textContent = translations[currentLanguage]["contact.copyError"];
+    }
   });
 
 
