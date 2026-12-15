@@ -263,34 +263,8 @@
 
   /* ===== CONTACT ===== */
   .contact-grid{
-    display:grid;grid-template-columns:1.1fr 0.9fr;gap:90px;align-items:start;
+    display:grid;grid-template-columns:1fr;max-width:760px;margin:0 auto;align-items:start;
   }
-  .contact-form{display:flex;flex-direction:column;gap:34px;}
-  .form-group{position:relative;}
-  .form-group label{
-    display:block;font-size:0.7rem;letter-spacing:0.24em;text-transform:uppercase;
-    color:var(--muted);margin-bottom:14px;font-weight:600;
-  }
-  .form-group input, .form-group textarea{
-    width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
-    padding:10px 0;color:var(--ivory);font-family:'Manrope',sans-serif;font-size:1rem;
-    font-weight:300;resize:none;
-    transition:border-color 0.4s var(--ease);
-  }
-  .form-group input:focus, .form-group textarea:focus{
-    outline:none;border-bottom-color:var(--gold);
-  }
-  .submit-btn{
-    margin-top:10px;align-self:flex-start;
-    background:transparent;border:1px solid var(--gold);color:var(--gold);
-    font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;font-weight:600;
-    padding:18px 44px;cursor:pointer;
-    transition:all 0.4s var(--ease);
-  }
-  .submit-btn:hover{background:var(--gold);color:var(--bg);}
-  .submit-btn:disabled{opacity:0.6;cursor:wait;}
-  .form-status{font-size:0.78rem;color:var(--gold);font-weight:500;min-height:18px;letter-spacing:0.05em;}
-  .form-privacy{font-size:0.72rem;color:var(--muted);}
 
 
   .contact-info{display:flex;flex-direction:column;gap:0;}
@@ -583,23 +557,6 @@
       <h2 data-i18n="contact.title">Birlikte Çalışalım</h2>
     </div>
     <div class="contact-grid">
-      <form class="contact-form reveal" id="contactForm">
-        <div class="form-group">
-          <label for="name" data-i18n="contact.name">Ad Soyad</label>
-          <input type="text" id="name" name="name" required>
-        </div>
-        <div class="form-group">
-          <label for="email" data-i18n="contact.emailLabel">E-posta</label>
-          <input type="email" id="email" name="email" required>
-        </div>
-        <div class="form-group">
-          <label for="message" data-i18n="contact.message">Mesaj</label>
-          <textarea id="message" name="message" rows="4" required></textarea>
-        </div>
-        <p class="form-privacy" data-i18n="contact.privacy">Form verileri e-posta ile iletilmek üzere FormSubmit hizmeti üzerinden gönderilir.</p>
-        <button type="submit" class="submit-btn" data-i18n="contact.send">Gönder</button>
-        <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
-      </form>
       <div class="contact-info reveal">
         <a class="contact-item" href="mailto:brhmrezan@gmail.com" target="_blank">
           <small data-i18n="contact.email">E-posta</small>
@@ -683,16 +640,8 @@
       "certs.c4type": "Milli Yetkinlik Hamlesi · Katılım Belgesi",
       "contact.eyebrow": "İletişim",
       "contact.title": "Birlikte Çalışalım",
-      "contact.name": "Ad Soyad",
-      "contact.emailLabel": "E-posta",
-      "contact.message": "Mesaj",
-      "contact.send": "Gönder",
       "contact.email": "E-posta",
-      "contact.location": "Lokasyon",
-      "contact.privacy": "Form verileri e-posta ile iletilmek üzere FormSubmit hizmeti üzerinden gönderilir.",
-      "form.sending": "Gönderiliyor...",
-      "form.success": "Mesajınız gönderildi. En kısa sürede dönüş yapılacaktır.",
-      "form.error": "Mesaj gönderilemedi. Lütfen tekrar deneyin veya doğrudan e-posta gönderin."
+      "contact.location": "Lokasyon"
     },
     en: {
       "nav.about": "About",
@@ -750,16 +699,8 @@
       "certs.c4type": "National Competency Initiative · Certificate",
       "contact.eyebrow": "Contact",
       "contact.title": "Let's Work Together",
-      "contact.name": "Full Name",
-      "contact.emailLabel": "Email",
-      "contact.message": "Message",
-      "contact.send": "Send",
       "contact.email": "Email",
-      "contact.location": "Location",
-      "contact.privacy": "Your form data is processed by FormSubmit to deliver your email.",
-      "form.sending": "Sending...",
-      "form.success": "Your message has been sent. I'll get back to you shortly.",
-      "form.error": "Your message could not be sent. Please try again or email me directly."
+      "contact.location": "Location"
     },
     de: {
       "nav.about": "Über mich",
@@ -817,16 +758,8 @@
       "certs.c4type": "Nationale Kompetenzinitiative · Zertifikat",
       "contact.eyebrow": "Kontakt",
       "contact.title": "Lassen Sie uns zusammenarbeiten",
-      "contact.name": "Vor- und Nachname",
-      "contact.emailLabel": "E-Mail",
-      "contact.message": "Nachricht",
-      "contact.send": "Senden",
       "contact.email": "E-Mail",
-      "contact.location": "Standort",
-      "contact.privacy": "Ihre Formulardaten werden zur Zustellung Ihrer E-Mail von FormSubmit verarbeitet.",
-      "form.sending": "Wird gesendet...",
-      "form.success": "Ihre Nachricht wurde gesendet. Ich melde mich in Kürze bei Ihnen.",
-      "form.error": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt."
+      "contact.location": "Standort"
     }
   };
 
@@ -885,43 +818,6 @@
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -80px 0px" });
   reveals.forEach(el => observer.observe(el));
-
-
-  const form = document.getElementById('contactForm');
-  const status = document.getElementById('formStatus');
-  const submitButton = form.querySelector('.submit-btn');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const lang = localStorage.getItem('site-lang') || 'tr';
-    const formData = new FormData(form);
-    const name = formData.get('name').trim();
-    const email = formData.get('email').trim();
-    const message = formData.get('message').trim();
-    const subject = `${translations[lang]['contact.title']} — ${name}`;
-    status.textContent = translations[lang]['form.sending'];
-    submitButton.disabled = true;
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/brhmrezan@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({ name, email, _replyto: email, message, _subject: subject })
-      });
-      const result = await response.json();
-      if (!response.ok || (result.success !== true && result.success !== 'true')) {
-        throw new Error(result.message || `Contact form request failed with status ${response.status}`);
-      }
-      status.textContent = translations[lang]['form.success'];
-      form.reset();
-    } catch (error) {
-      console.error('Contact form submission failed:', error);
-      status.textContent = translations[lang]['form.error'];
-    } finally {
-      submitButton.disabled = false;
-    }
-  });
 </script>
 
 
