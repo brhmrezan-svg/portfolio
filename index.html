@@ -6,7 +6,7 @@
 <title>İbrahim Rezan — Mühendislik Portfolyosu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#05070B;
@@ -37,11 +37,13 @@
   .container{max-width:1180px;margin:0 auto;padding:0 48px;}
   a{color:inherit;text-decoration:none;}
 
+
   .eyebrow{
     font-family:'Manrope',sans-serif;font-size:0.72rem;letter-spacing:0.28em;
     text-transform:uppercase;color:var(--gold);font-weight:600;
     display:inline-block;margin-bottom:22px;
   }
+
 
   /* ===== REVEAL ===== */
   .reveal{
@@ -50,53 +52,77 @@
   }
   .reveal.visible{opacity:1;transform:translateY(0);}
 
+
   /* ===== NAVBAR ===== */
-  header.nav{
-    position:sticky;top:0;left:0;width:100%;z-index:1000;
-    background:rgba(5,7,11,0.82);
-    backdrop-filter:blur(6px);
+  /* === HEADER === */
+  .site-header{
+    position:fixed;top:0;left:0;width:100%;z-index:1000;height:80px;
+    background:rgba(5,7,11,0.95);
+    backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  .nav-inner{
-    max-width:1180px;margin:0 auto;padding:26px 48px;
-    display:flex;justify-content:space-between;align-items:center;
+  .header-container{
+    max-width:1180px;margin:0 auto;padding:0 48px;height:100%;
+    display:flex;align-items:center;justify-content:space-between;
   }
-  .nav-logo{
-    font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;
-    letter-spacing:0.12em;
+  .brand-logo-area{
+    display:flex;align-items:center;gap:14px;text-decoration:none;
+    transition:opacity 0.2s ease;
   }
-  .nav-links{display:flex;gap:42px;list-style:none;}
+  .brand-logo-area:hover{opacity:0.88;}
+  .logo-svg{width:46px;height:46px;display:block;}
+  .logo-text-wrapper{display:flex;flex-direction:column;justify-content:center;}
+  .brand-name{
+    font-family:'Cinzel',serif;font-size:19px;font-weight:700;
+    color:var(--ivory);letter-spacing:2px;line-height:1.1;
+  }
+  .brand-name span{color:var(--gold);}
+  .brand-tagline{
+    font-family:'Cinzel',serif;font-size:8.5px;font-weight:500;
+    color:var(--gold);letter-spacing:4px;margin-top:3px;text-transform:uppercase;
+  }
+  .navigation-menu{display:flex;align-items:center;gap:36px;}
+  .nav-links{display:flex;align-items:center;gap:30px;list-style:none;}
   .nav-links a{
     font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;
     color:var(--muted);font-weight:600;
     transition:color 0.4s var(--ease);
-    padding-bottom:4px;border-bottom:1px solid transparent;
+    position:relative;padding-bottom:6px;
   }
-  .nav-links a:hover{color:var(--gold);border-bottom-color:var(--gold);}
-
-  .lang-switch{display:flex;align-items:center;gap:6px;}
+  .nav-links a::after{
+    content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+    background:var(--gold);transition:width 0.3s var(--ease);
+  }
+  .nav-links a:hover{color:var(--ivory);}
+  .nav-links a:hover::after{width:100%;}
+  .language-switcher{
+    display:flex;align-items:center;gap:8px;
+    border-left:1px solid var(--line);padding-left:20px;
+  }
   .lang-btn{
     background:transparent;border:none;cursor:pointer;
-    font-family:'Manrope',sans-serif;font-size:0.7rem;letter-spacing:0.22em;
-    text-transform:uppercase;color:var(--muted);font-weight:600;
-    padding:4px 2px;border-bottom:1px solid transparent;
-    transition:color 0.4s var(--ease), border-color 0.4s var(--ease);
+    font-family:'Manrope',sans-serif;font-size:0.68rem;letter-spacing:0.18em;
+    text-transform:uppercase;color:rgba(255,255,255,0.35);font-weight:600;
+    transition:color 0.2s ease;padding:0;
   }
   .lang-btn:hover{color:var(--gold);}
-  .lang-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
-  .lang-sep{color:var(--line);font-size:0.7rem;}
+  .lang-btn.active{color:var(--gold);}
+  .lang-divider{color:rgba(255,255,255,0.12);font-size:0.7rem;}
 
-  .hamburger{display:none;flex-direction:column;gap:6px;cursor:pointer;z-index:1100;}
+
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;}
   .hamburger span{width:24px;height:1px;background:var(--ivory);transition:all 0.4s var(--ease);}
+
 
   /* ===== SECTION SPACING ===== */
   section{padding:160px 0;}
   .section-head{margin-bottom:80px;}
   .section-head h2{font-size:3rem;font-weight:600;}
 
+
   /* ===== HERO ===== */
   .hero{
-    padding-top:200px;padding-bottom:140px;
+    padding-top:180px;padding-bottom:140px;
     border-bottom:1px solid var(--line);
   }
   .hero-eyebrow{
@@ -134,6 +160,7 @@
   .hero-links a:hover{color:var(--gold);}
   .hero-links a:hover::after{transform:scaleX(1);}
 
+
   /* ===== ABOUT ===== */
   .about{border-bottom:1px solid var(--line);}
   .about-grid{
@@ -150,6 +177,7 @@
     margin-top:48px;padding-top:28px;border-top:1px solid var(--line);
     font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--gold);
   }
+
 
   /* ===== SKILLS ===== */
   .skills{border-bottom:1px solid var(--line);}
@@ -175,6 +203,7 @@
     font-size:1.05rem;font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--ivory);
   }
 
+
   /* ===== PROJECTS ===== */
   .projects{border-bottom:1px solid var(--line);}
   .project-row{
@@ -198,6 +227,39 @@
     border:1px solid rgba(200,165,106,0.3);padding:6px 14px;font-weight:600;
   }
   .project-desc{color:var(--muted);font-size:1rem;font-weight:300;align-self:center;}
+
+
+  /* ===== CERTIFICATES ===== */
+  .certificates{border-bottom:1px solid var(--line);}
+  .cert-row{
+    display:grid;grid-template-columns:0.3fr 1.3fr 0.7fr;gap:40px;
+    padding:36px 0;border-bottom:1px solid var(--line);
+    align-items:baseline;
+    transition:padding-left 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .cert-row:first-of-type{border-top:1px solid var(--line);}
+  .cert-row:hover{padding-left:14px;border-bottom-color:var(--gold);}
+  .cert-index{
+    font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);font-style:italic;
+  }
+  .cert-meta{
+    display:block;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin-bottom:8px;
+  }
+  .cert-row h3{
+    font-size:1.65rem;line-height:1.3;transition:color 0.4s var(--ease);
+  }
+  .cert-row:hover h3{color:var(--gold);}
+  .cert-side{
+    justify-self:end;font-size:0.76rem;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--muted);text-align:right;
+  }
+  .cert-link{
+    color:var(--gold);border-bottom:1px solid rgba(200,165,106,0.4);padding-bottom:4px;
+    transition:border-color 0.3s var(--ease);
+  }
+  .cert-link:hover{border-color:var(--gold);}
+
 
   /* ===== CONTACT ===== */
   .contact-grid{
@@ -228,6 +290,7 @@
   .submit-btn:hover{background:var(--gold);color:var(--bg);}
   .form-status{font-size:0.78rem;color:var(--gold);font-weight:500;min-height:18px;letter-spacing:0.05em;}
 
+
   .contact-info{display:flex;flex-direction:column;gap:0;}
   .contact-item{
     display:flex;flex-direction:column;gap:8px;padding:32px 0;
@@ -245,6 +308,7 @@
   a.contact-item:hover{padding-left:14px;}
   a.contact-item:hover strong{color:var(--gold);}
 
+
   /* ===== FOOTER ===== */
   footer{
     padding:50px 0;text-align:center;
@@ -252,16 +316,20 @@
   }
   footer .gold{color:var(--gold);}
 
+
   /* ===== RESPONSIVE ===== */
   @media (max-width:980px){
     .about-grid, .contact-grid{grid-template-columns:1fr;gap:50px;}
     .about-grid h2{position:static;}
     .project-row{grid-template-columns:1fr;gap:16px;}
     .skill-row{grid-template-columns:1fr;gap:14px;}
+    .cert-row{grid-template-columns:1fr;gap:12px;}
+    .cert-side{justify-self:start;text-align:left;}
     section{padding:110px 0;}
     .container{padding:0 28px;}
   }
   @media (max-width:760px){
+    .navigation-menu{position:static;}
     .nav-links{
       position:fixed;top:0;right:-100%;height:100vh;width:72%;max-width:300px;
       background:var(--bg);border-left:1px solid var(--line);
@@ -269,17 +337,11 @@
       padding:48px;gap:34px;transition:right 0.5s var(--ease);
     }
     .nav-links.active{right:0;}
+    .language-switcher{display:none;}
     .hamburger{display:flex;}
-    .lang-switch{margin-top:10px;}
-    .hamburger.active span:nth-child(1){
-      transform:translateY(7px) rotate(45deg);
-    }
-    .hamburger.active span:nth-child(2){
-      opacity:0;
-    }
-    .hamburger.active span:nth-child(3){
-      transform:translateY(-7px) rotate(-45deg);
-    }
+    .hamburger.active span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+    .hamburger.active span:nth-child(2){opacity:0;}
+    .hamburger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
     .hero{padding-top:160px;}
     .hero h1{font-size:2.4rem;}
     .section-head h2{font-size:2.2rem;}
@@ -289,32 +351,60 @@
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav-inner">
-    <div class="nav-logo">İBRAHİM REZAN</div>
+
+<header class="site-header">
+  <div class="header-container">
+    <a href="#home" class="brand-logo-area">
+      <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="subtle-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+        <path d="M 15 20 L 35 20 L 45 30" stroke="rgba(197,160,89,0.12)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 85 80 L 65 80 L 55 70" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 35 30 L 35 75" stroke="#C5A059" stroke-width="4.5" stroke-linecap="round" filter="url(#subtle-glow)"/>
+        <circle cx="35" cy="30" r="3.5" fill="#05070B" stroke="#C5A059" stroke-width="2"/>
+        <circle cx="35" cy="75" r="3.5" fill="#C5A059"/>
+        <path d="M 48 30 H 68 C 78 30, 78 52, 68 52 H 48 V 75" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 58 52 L 74 71 C 76 73, 79 75, 83 75" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="83" cy="75" r="3.5" fill="#05070B" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="48" cy="52" r="2.5" fill="#C5A059"/>
+        <circle cx="68" cy="52" r="2.5" fill="#FFFFFF"/>
+      </svg>
+      <div class="logo-text-wrapper">
+        <span class="brand-name"><span>I</span>R</span>
+        <span class="brand-tagline">Engineering</span>
+      </div>
+    </a>
     <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about" class="nav-link" data-i18n="nav.about">Hakkımda</a></li>
-      <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Yetkinlikler</a></li>
-      <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projeler</a></li>
-      <li><a href="#contact" class="nav-link" data-i18n="nav.contact">İletişim</a></li>
-      <li class="lang-switch">
+    <nav class="navigation-menu">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link" data-i18n="nav.about">Hakkımda</a></li>
+        <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Yetkinlikler</a></li>
+        <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projeler</a></li>
+        <li><a href="#certificates" class="nav-link" data-i18n="nav.certificates">Sertifikalar</a></li>
+        <li><a href="#contact" class="nav-link" data-i18n="nav.contact">İletişim</a></li>
+      </ul>
+      <div class="language-switcher">
         <button type="button" class="lang-btn active" data-lang="tr">TR</button>
-        <span class="lang-sep">/</span>
+        <span class="lang-divider">/</span>
         <button type="button" class="lang-btn" data-lang="en">EN</button>
-        <span class="lang-sep">/</span>
+        <span class="lang-divider">/</span>
         <button type="button" class="lang-btn" data-lang="de">DE</button>
-      </li>
-    </ul>
+      </div>
+    </nav>
   </div>
 </header>
 
+
 <!-- ===== HERO ===== -->
-<section class="hero">
+<section class="hero" id="home">
   <div class="container">
     <div class="hero-eyebrow reveal visible">
       <span class="rule"></span>
-      <span data-i18n="hero.eyebrow">Embedded Systems &amp; Electrical and electronics Engineering</span>
+      <span data-i18n="hero.eyebrow">Electrical and Electronics Engineer</span>
     </div>
     <h1 class="reveal visible" data-i18n="hero.title">Geleceğin Teknolojilerini <em>Şekillendiren</em><br>Mühendislik Çözümleri.</h1>
     <p class="lead reveal visible" data-i18n="hero.lead">İstanbul'da yaşayan; gömülü sistemler, devre tasarımı ve yazılım geliştirme odaklı projeler üreten teknoloji araştırmacısı.</p>
@@ -326,6 +416,7 @@
     </div>
   </div>
 </section>
+
 
 <!-- ===== ABOUT ===== -->
 <section class="about" id="about">
@@ -344,6 +435,7 @@
     </div>
   </div>
 </section>
+
 
 <!-- ===== SKILLS ===== -->
 <section class="skills" id="skills">
@@ -378,6 +470,7 @@
   </div>
 </section>
 
+
 <!-- ===== PROJECTS ===== -->
 <section class="projects" id="projects">
   <div class="container">
@@ -386,16 +479,18 @@
       <h2 data-i18n="projects.title">Seçili Çalışmalar</h2>
     </div>
 
+
     <div class="project-row reveal">
       <span class="project-index">01</span>
       <div>
-        <h3 data-i18n="projects.p1title">Konuşmayı Metne Çeviren Yazılım Prototipleri</h3>
+        <h3 data-i18n="projects.p1title">Tıbbi Acil Malzeme ve Kan Nakli İçin IoT Tabanlı Akıllı Soğuk Zincir Kapsülü</h3>
         <div class="project-tags">
-          <span>C</span><span>Vosk</span><span data-i18n="projects.p1tag3">Ses İşleme</span>
+          <span>TÜBİTAK 2209-A</span><span>IoT</span><span data-i18n="projects.p1tag3">Soğuk Zincir</span>
         </div>
       </div>
-      <p class="project-desc" data-i18n="projects.p1desc">C dili ve Vosk kütüphanesi temel alınarak geliştirilen, işitme engelli bireylerin günlük iletişimini kolaylaştırmayı hedefleyen, gerçek zamanlı konuşma tanıma prototipi.</p>
+      <p class="project-desc" data-i18n="projects.p1desc">TÜBİTAK 2209-A kapsamında geliştirilen, kan ürünleri ve tıbbi acil malzemelerin nakli sırasında sıcaklık ve ortam koşullarını IoT sensörleriyle gerçek zamanlı izleyerek soğuk zincir güvenliğini sağlayan akıllı kapsül sistemi.</p>
     </div>
+
 
     <div class="project-row reveal">
       <span class="project-index">02</span>
@@ -407,6 +502,7 @@
       </div>
       <p class="project-desc" data-i18n="projects.p2desc">HC-SR04 ultrasonik sensör, LDR ve TMP36 entegrasyonuyla donatılmış, Tinkercad ortamında simüle edilen akıllı mesafe algılama ve uyarı sistemi.</p>
     </div>
+
 
     <div class="project-row reveal">
       <span class="project-index">03</span>
@@ -420,6 +516,54 @@
     </div>
   </div>
 </section>
+
+
+<!-- ===== CERTIFICATES ===== -->
+<section class="certificates" id="certificates">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="certs.eyebrow">Sertifikalar</span>
+      <h2 data-i18n="certs.title">Eğitim &amp; Belgeler</h2>
+    </div>
+
+    <div class="cert-row reveal">
+      <span class="cert-index">01</span>
+      <div>
+        <span class="cert-meta" data-i18n="certs.c1meta">BTK Akademi · 07.03.2026 · Sertifika No: oJpSg46llj</span>
+        <h3 data-i18n="certs.c1title">Microsoft Excel Temelleri</h3>
+      </div>
+      <span class="cert-side" data-i18n="certs.c1type">Katılım Sertifikası</span>
+    </div>
+
+    <div class="cert-row reveal">
+      <span class="cert-index">02</span>
+      <div>
+        <span class="cert-meta" data-i18n="certs.c2meta">Savunma Sanayii Akademi · 13.03.2026</span>
+        <h3 data-i18n="certs.c2title">Kariyer ve Yetkinlik Buluşmaları - 3</h3>
+      </div>
+      <span class="cert-side" data-i18n="certs.c2type">Milli Yetkinlik Hamlesi · Katılım Belgesi</span>
+    </div>
+
+    <div class="cert-row reveal">
+      <span class="cert-index">03</span>
+      <div>
+        <span class="cert-meta" data-i18n="certs.c3meta">Udemy (Bilişim Dünyası) · 06.02.2026 · 17 Saat</span>
+        <h3 data-i18n="certs.c3title">Algoritma Geliştirme Eğitimi ve Programlamaya Giriş</h3>
+      </div>
+      <a class="cert-side cert-link" href="https://ude.my/UC-cc893588-bdf3-43b0-b610-c55024ce6f87" target="_blank" rel="noopener" data-i18n="certs.c3link">Sertifikayı Doğrula →</a>
+    </div>
+
+    <div class="cert-row reveal">
+      <span class="cert-index">04</span>
+      <div>
+        <span class="cert-meta" data-i18n="certs.c4meta">Savunma Sanayii Akademi · Kariyer Gelişim Modülü</span>
+        <h3 data-i18n="certs.c4title">Temel Hava Aracı Yapıları</h3>
+      </div>
+      <span class="cert-side" data-i18n="certs.c4type">Milli Yetkinlik Hamlesi · Katılım Belgesi</span>
+    </div>
+  </div>
+</section>
+
 
 <!-- ===== CONTACT ===== -->
 <section class="contact" id="contact">
@@ -463,9 +607,11 @@
   </div>
 </section>
 
+
 <footer>
-  İbrahim Rezan <span class="gold">·</span> Embedded Systems &amp; Software <span class="gold">·</span> 2026
+  İbrahim Rezan <span class="gold">·</span> Electrical and Electronics Engineer <span class="gold">·</span> 2026
 </footer>
+
 
 <script>
   // ===== i18n =====
@@ -474,8 +620,9 @@
       "nav.about": "Hakkımda",
       "nav.skills": "Yetkinlikler",
       "nav.projects": "Projeler",
+      "nav.certificates": "Sertifikalar",
       "nav.contact": "İletişim",
-      "hero.eyebrow": "Embedded Systems &amp; Electrical and electronics engineer",
+      "hero.eyebrow": "Electrical and Electronics Engineer",
       "hero.title": "Geleceğin Teknolojilerini <em>Şekillendiren</em><br>Mühendislik Çözümleri.",
       "hero.lead": "İstanbul'da yaşayan; gömülü sistemler, devre tasarımı ve yazılım geliştirme odaklı projeler üreten teknoloji araştırmacısı.",
       "hero.email": "E-posta",
@@ -499,9 +646,9 @@
       "skills.item5": "Devre Tasarımı",
       "projects.eyebrow": "Projeler",
       "projects.title": "Seçili Çalışmalar",
-      "projects.p1title": "Konuşmayı Metne Çeviren Yazılım Prototipleri",
-      "projects.p1tag3": "Ses İşleme",
-      "projects.p1desc": "C dili ve Vosk kütüphanesi temel alınarak geliştirilen, işitme engelli bireylerin günlük iletişimini kolaylaştırmayı hedefleyen, gerçek zamanlı konuşma tanıma prototipi.",
+      "projects.p1title": "Tıbbi Acil Malzeme ve Kan Nakli İçin IoT Tabanlı Akıllı Soğuk Zincir Kapsülü",
+      "projects.p1tag3": "Soğuk Zincir",
+      "projects.p1desc": "TÜBİTAK 2209-A kapsamında geliştirilen, kan ürünleri ve tıbbi acil malzemelerin nakli sırasında sıcaklık ve ortam koşullarını IoT sensörleriyle gerçek zamanlı izleyerek soğuk zincir güvenliğini sağlayan akıllı kapsül sistemi.",
       "projects.p2title": "Arduino Tabanlı Akıllı Mesafe Alarm Sistemi",
       "projects.p2desc": "HC-SR04 ultrasonik sensör, LDR ve TMP36 entegrasyonuyla donatılmış, Tinkercad ortamında simüle edilen akıllı mesafe algılama ve uyarı sistemi.",
       "projects.p3title": "Teknoloji ve Ar-Ge Çalışmaları",
@@ -509,6 +656,20 @@
       "projects.p3tag2": "Araştırma",
       "projects.p3tag3": "Ürün Geliştirme",
       "projects.p3desc": "Teknoloji zirveleri, araştırma programları ve yetkinlik geliştirme kampları kapsamında yürütülen, küresel ürün geliştirme süreçlerine odaklanan akademik ve vizyoner çalışmalar.",
+      "certs.eyebrow": "Sertifikalar",
+      "certs.title": "Eğitim &amp; Belgeler",
+      "certs.c1meta": "BTK Akademi · 07.03.2026 · Sertifika No: oJpSg46llj",
+      "certs.c1title": "Microsoft Excel Temelleri",
+      "certs.c1type": "Katılım Sertifikası",
+      "certs.c2meta": "Savunma Sanayii Akademi · 13.03.2026",
+      "certs.c2title": "Kariyer ve Yetkinlik Buluşmaları - 3",
+      "certs.c2type": "Milli Yetkinlik Hamlesi · Katılım Belgesi",
+      "certs.c3meta": "Udemy (Bilişim Dünyası) · 06.02.2026 · 17 Saat",
+      "certs.c3title": "Algoritma Geliştirme Eğitimi ve Programlamaya Giriş",
+      "certs.c3link": "Sertifikayı Doğrula →",
+      "certs.c4meta": "Savunma Sanayii Akademi · Kariyer Gelişim Modülü",
+      "certs.c4title": "Temel Hava Aracı Yapıları",
+      "certs.c4type": "Milli Yetkinlik Hamlesi · Katılım Belgesi",
       "contact.eyebrow": "İletişim",
       "contact.title": "Birlikte Çalışalım",
       "contact.name": "Ad Soyad",
@@ -523,8 +684,9 @@
       "nav.about": "About",
       "nav.skills": "Skills",
       "nav.projects": "Projects",
+      "nav.certificates": "Certificates",
       "nav.contact": "Contact",
-      "hero.eyebrow": "Embedded Systems &amp; Electrical and electronics engineer",
+      "hero.eyebrow": "Electrical and Electronics Engineer",
       "hero.title": "Engineering Solutions <em>Shaping</em><br>the Technologies of Tomorrow.",
       "hero.lead": "Based in Istanbul; a technology researcher building projects focused on embedded systems, circuit design and software development.",
       "hero.email": "Email",
@@ -548,9 +710,9 @@
       "skills.item5": "Circuit Design",
       "projects.eyebrow": "Projects",
       "projects.title": "Selected Work",
-      "projects.p1title": "Speech-to-Text Software Prototypes",
-      "projects.p1tag3": "Audio Processing",
-      "projects.p1desc": "A real-time speech recognition prototype built with the C language and the Vosk library, aimed at easing daily communication for the hearing impaired.",
+      "projects.p1title": "IoT-Based Smart Cold-Chain Capsule for Blood &amp; Medical Transport",
+      "projects.p1tag3": "Cold Chain",
+      "projects.p1desc": "A smart capsule system developed under TÜBİTAK 2209-A that monitors temperature and environmental conditions in real time via IoT sensors to safeguard cold-chain integrity during blood and emergency medical transport.",
       "projects.p2title": "Arduino-Based Smart Distance Alarm System",
       "projects.p2desc": "A smart distance-detection and alert system simulated in Tinkercad, equipped with an HC-SR04 ultrasonic sensor, LDR and TMP36 integration.",
       "projects.p3title": "Technology &amp; R&amp;D Work",
@@ -558,6 +720,20 @@
       "projects.p3tag2": "Research",
       "projects.p3tag3": "Product Development",
       "projects.p3desc": "Academic and visionary work carried out within technology summits, research programs and skill-development camps, focused on global product development processes.",
+      "certs.eyebrow": "Certificates",
+      "certs.title": "Training &amp; Credentials",
+      "certs.c1meta": "BTK Academy · 07.03.2026 · Certificate No: oJpSg46llj",
+      "certs.c1title": "Microsoft Excel Fundamentals",
+      "certs.c1type": "Certificate of Participation",
+      "certs.c2meta": "Defense Industry Academy · 13.03.2026",
+      "certs.c2title": "Career and Competency Gatherings - 3",
+      "certs.c2type": "National Competency Initiative · Certificate",
+      "certs.c3meta": "Udemy (Bilişim Dünyası) · 06.02.2026 · 17 Hours",
+      "certs.c3title": "Algorithm Development &amp; Introduction to Programming",
+      "certs.c3link": "Verify Certificate →",
+      "certs.c4meta": "Defense Industry Academy · Career Development Module",
+      "certs.c4title": "Fundamentals of Aircraft Structures",
+      "certs.c4type": "National Competency Initiative · Certificate",
       "contact.eyebrow": "Contact",
       "contact.title": "Let's Work Together",
       "contact.name": "Full Name",
@@ -572,8 +748,9 @@
       "nav.about": "Über mich",
       "nav.skills": "Kompetenzen",
       "nav.projects": "Projekte",
+      "nav.certificates": "Zertifikate",
       "nav.contact": "Kontakt",
-      "hero.eyebrow": "Embedded Systems &amp; Electrical and electronics engineer",
+      "hero.eyebrow": "Elektro- und Elektronikingenieur",
       "hero.title": "Ingenieurlösungen, die <em>die Technologien</em><br>von morgen prägen.",
       "hero.lead": "Lebt in Istanbul; ein Technologieforscher, der Projekte mit Schwerpunkt auf eingebetteten Systemen, Schaltungsdesign und Softwareentwicklung realisiert.",
       "hero.email": "E-Mail",
@@ -597,9 +774,9 @@
       "skills.item5": "Schaltungsdesign",
       "projects.eyebrow": "Projekte",
       "projects.title": "Ausgewählte Arbeiten",
-      "projects.p1title": "Sprache-zu-Text-Softwareprototypen",
-      "projects.p1tag3": "Audioverarbeitung",
-      "projects.p1desc": "Ein Echtzeit-Spracherkennungsprototyp, entwickelt mit der Programmiersprache C und der Vosk-Bibliothek, zur Erleichterung der täglichen Kommunikation für Hörgeschädigte.",
+      "projects.p1title": "IoT-basierte intelligente Kühlkettenkapsel für Blut- &amp; Medizintransporte",
+      "projects.p1tag3": "Kühlkette",
+      "projects.p1desc": "Ein im Rahmen von TÜBİTAK 2209-A entwickeltes intelligentes Kapselsystem, das Temperatur- und Umgebungsbedingungen mittels IoT-Sensoren in Echtzeit überwacht, um die Kühlkette beim Transport von Blut- und medizinischen Notfallgütern zu sichern.",
       "projects.p2title": "Arduino-basiertes intelligentes Abstandsalarmsystem",
       "projects.p2desc": "Ein in Tinkercad simuliertes intelligentes Abstandserkennungs- und Warnsystem, ausgestattet mit einem HC-SR04-Ultraschallsensor sowie LDR- und TMP36-Integration.",
       "projects.p3title": "Technologie- &amp; F&amp;E-Arbeiten",
@@ -607,6 +784,20 @@
       "projects.p3tag2": "Forschung",
       "projects.p3tag3": "Produktentwicklung",
       "projects.p3desc": "Akademische und visionäre Arbeiten im Rahmen von Technologiegipfeln, Forschungsprogrammen und Kompetenz-Camps mit Fokus auf globale Produktentwicklungsprozesse.",
+      "certs.eyebrow": "Zertifikate",
+      "certs.title": "Weiterbildung &amp; Nachweise",
+      "certs.c1meta": "BTK Akademie · 07.03.2026 · Zertifikatsnr.: oJpSg46llj",
+      "certs.c1title": "Grundlagen von Microsoft Excel",
+      "certs.c1type": "Teilnahmezertifikat",
+      "certs.c2meta": "Akademie der Verteidigungsindustrie · 13.03.2026",
+      "certs.c2title": "Karriere- und Kompetenztreffen - 3",
+      "certs.c2type": "Nationale Kompetenzinitiative · Zertifikat",
+      "certs.c3meta": "Udemy (Bilişim Dünyası) · 06.02.2026 · 17 Stunden",
+      "certs.c3title": "Algorithmenentwicklung &amp; Einführung in die Programmierung",
+      "certs.c3link": "Zertifikat prüfen →",
+      "certs.c4meta": "Akademie der Verteidigungsindustrie · Karriereentwicklungsmodul",
+      "certs.c4title": "Grundlagen der Luftfahrzeugstrukturen",
+      "certs.c4type": "Nationale Kompetenzinitiative · Zertifikat",
       "contact.eyebrow": "Kontakt",
       "contact.title": "Lassen Sie uns zusammenarbeiten",
       "contact.name": "Vor- und Nachname",
@@ -618,6 +809,7 @@
       "form.success": "Ihre Nachricht wurde gesendet. Ich melde mich in Kürze bei Ihnen."
     }
   };
+
 
   function applyLanguage(lang) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -634,15 +826,18 @@
     localStorage.setItem('site-lang', lang);
   }
 
+
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       applyLanguage(btn.getAttribute('data-lang'));
     });
   });
 
+
   // Apply saved or default language on load
   const savedLang = localStorage.getItem('site-lang') || 'tr';
   applyLanguage(savedLang);
+
 
   // Hamburger menu
   const hamburger = document.getElementById('hamburger');
@@ -658,6 +853,7 @@
     });
   });
 
+
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries, obs) => {
@@ -670,6 +866,7 @@
   }, { threshold: 0.12, rootMargin: "0px 0px -80px 0px" });
   reveals.forEach(el => observer.observe(el));
 
+
   // Contact form (demo)
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
@@ -681,6 +878,7 @@
     setTimeout(() => status.textContent = "", 4000);
   });
 </script>
+
 
 </body>
 </html>
