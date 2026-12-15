@@ -288,7 +288,9 @@
     transition:all 0.4s var(--ease);
   }
   .submit-btn:hover{background:var(--gold);color:var(--bg);}
+  .submit-btn:disabled{opacity:0.6;cursor:wait;}
   .form-status{font-size:0.78rem;color:var(--gold);font-weight:500;min-height:18px;letter-spacing:0.05em;}
+  .form-privacy{font-size:0.72rem;color:var(--muted);}
 
 
   .contact-info{display:flex;flex-direction:column;gap:0;}
@@ -594,6 +596,7 @@
           <label for="message" data-i18n="contact.message">Mesaj</label>
           <textarea id="message" name="message" rows="4" required></textarea>
         </div>
+        <p class="form-privacy" data-i18n="contact.privacy">Form verileri e-posta ile iletilmek üzere FormSubmit hizmeti üzerinden gönderilir.</p>
         <button type="submit" class="submit-btn" data-i18n="contact.send">Gönder</button>
         <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
       </form>
@@ -686,7 +689,10 @@
       "contact.send": "Gönder",
       "contact.email": "E-posta",
       "contact.location": "Lokasyon",
-      "form.openEmail": "E-posta uygulamanız açılacak. Açılmazsa mesajınızı brhmrezan@gmail.com adresine gönderin."
+      "contact.privacy": "Form verileri e-posta ile iletilmek üzere FormSubmit hizmeti üzerinden gönderilir.",
+      "form.sending": "Gönderiliyor...",
+      "form.success": "Mesajınız gönderildi. En kısa sürede dönüş yapılacaktır.",
+      "form.error": "Mesaj gönderilemedi. Lütfen tekrar deneyin veya doğrudan e-posta gönderin."
     },
     en: {
       "nav.about": "About",
@@ -750,7 +756,10 @@
       "contact.send": "Send",
       "contact.email": "Email",
       "contact.location": "Location",
-      "form.openEmail": "Your email app should open. If it doesn't, send your message to brhmrezan@gmail.com."
+      "contact.privacy": "Your form data is processed by FormSubmit to deliver your email.",
+      "form.sending": "Sending...",
+      "form.success": "Your message has been sent. I'll get back to you shortly.",
+      "form.error": "Your message could not be sent. Please try again or email me directly."
     },
     de: {
       "nav.about": "Über mich",
@@ -814,7 +823,10 @@
       "contact.send": "Senden",
       "contact.email": "E-Mail",
       "contact.location": "Standort",
-      "form.openEmail": "Ihre E-Mail-App sollte sich öffnen. Falls nicht, senden Sie Ihre Nachricht an brhmrezan@gmail.com."
+      "contact.privacy": "Ihre Formulardaten werden zur Zustellung Ihrer E-Mail von FormSubmit verarbeitet.",
+      "form.sending": "Wird gesendet...",
+      "form.success": "Ihre Nachricht wurde gesendet. Ich melde mich in Kürze bei Ihnen.",
+      "form.error": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt."
     }
   };
 
@@ -875,10 +887,10 @@
   reveals.forEach(el => observer.observe(el));
 
 
-  // Open the visitor's email app with the form content; static hosting cannot send email itself.
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
-  form.addEventListener('submit', (e) => {
+  const submitButton = form.querySelector('.submit-btn');
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const lang = localStorage.getItem('site-lang') || 'tr';
     const formData = new FormData(form);
@@ -886,10 +898,29 @@
     const email = formData.get('email').trim();
     const message = formData.get('message').trim();
     const subject = `${translations[lang]['contact.title']} — ${name}`;
-    const body = `${translations[lang]['contact.name']}: ${name}\r\n${translations[lang]['contact.emailLabel']}: ${email}\r\n\r\n${translations[lang]['contact.message']}:\r\n${message}`;
-    const mailto = `mailto:brhmrezan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = translations[lang]['form.openEmail'];
-    window.location.href = mailto;
+    status.textContent = translations[lang]['form.sending'];
+    submitButton.disabled = true;
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/brhmrezan@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({ name, email, _replyto: email, message, _subject: subject })
+      });
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error(result.message || `Contact form request failed with status ${response.status}`);
+      }
+      status.textContent = translations[lang]['form.success'];
+      form.reset();
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+      status.textContent = translations[lang]['form.error'];
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 </script>
 
