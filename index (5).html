@@ -37,11 +37,13 @@
   .container{max-width:1180px;margin:0 auto;padding:0 48px;}
   a{color:inherit;text-decoration:none;}
 
+
   .eyebrow{
     font-family:'Manrope',sans-serif;font-size:0.72rem;letter-spacing:0.28em;
     text-transform:uppercase;color:var(--gold);font-weight:600;
     display:inline-block;margin-bottom:22px;
   }
+
 
   /* ===== REVEAL ===== */
   .reveal{
@@ -49,6 +51,7 @@
     transition:opacity 1.1s var(--ease), transform 1.1s var(--ease);
   }
   .reveal.visible{opacity:1;transform:translateY(0);}
+
 
   /* ===== NAVBAR ===== */
   /* === HEADER === */
@@ -106,13 +109,16 @@
   .lang-btn.active{color:var(--gold);}
   .lang-divider{color:rgba(255,255,255,0.12);font-size:0.7rem;}
 
+
   .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;}
   .hamburger span{width:24px;height:1px;background:var(--ivory);transition:all 0.4s var(--ease);}
+
 
   /* ===== SECTION SPACING ===== */
   section{padding:160px 0;}
   .section-head{margin-bottom:80px;}
   .section-head h2{font-size:3rem;font-weight:600;}
+
 
   /* ===== HERO ===== */
   .hero{
@@ -154,6 +160,7 @@
   .hero-links a:hover{color:var(--gold);}
   .hero-links a:hover::after{transform:scaleX(1);}
 
+
   /* ===== ABOUT ===== */
   .about{border-bottom:1px solid var(--line);}
   .about-grid{
@@ -170,6 +177,7 @@
     margin-top:48px;padding-top:28px;border-top:1px solid var(--line);
     font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--gold);
   }
+
 
   /* ===== SKILLS ===== */
   .skills{border-bottom:1px solid var(--line);}
@@ -195,6 +203,7 @@
     font-size:1.05rem;font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--ivory);
   }
 
+
   /* ===== PROJECTS ===== */
   .projects{border-bottom:1px solid var(--line);}
   .project-row{
@@ -218,6 +227,39 @@
     border:1px solid rgba(200,165,106,0.3);padding:6px 14px;font-weight:600;
   }
   .project-desc{color:var(--muted);font-size:1rem;font-weight:300;align-self:center;}
+
+
+  /* ===== CERTIFICATES ===== */
+  .certificates{border-bottom:1px solid var(--line);}
+  .cert-row{
+    display:grid;grid-template-columns:0.3fr 1.3fr 0.7fr;gap:40px;
+    padding:36px 0;border-bottom:1px solid var(--line);
+    align-items:baseline;
+    transition:padding-left 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .cert-row:first-of-type{border-top:1px solid var(--line);}
+  .cert-row:hover{padding-left:14px;border-bottom-color:var(--gold);}
+  .cert-index{
+    font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);font-style:italic;
+  }
+  .cert-meta{
+    display:block;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin-bottom:8px;
+  }
+  .cert-row h3{
+    font-size:1.65rem;line-height:1.3;transition:color 0.4s var(--ease);
+  }
+  .cert-row:hover h3{color:var(--gold);}
+  .cert-side{
+    justify-self:end;font-size:0.76rem;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--muted);text-align:right;
+  }
+  .cert-link{
+    color:var(--gold);border-bottom:1px solid rgba(200,165,106,0.4);padding-bottom:4px;
+    transition:border-color 0.3s var(--ease);
+  }
+  .cert-link:hover{border-color:var(--gold);}
+
 
   /* ===== CONTACT ===== */
   .contact-grid{
@@ -248,6 +290,7 @@
   .submit-btn:hover{background:var(--gold);color:var(--bg);}
   .form-status{font-size:0.78rem;color:var(--gold);font-weight:500;min-height:18px;letter-spacing:0.05em;}
 
+
   .contact-info{display:flex;flex-direction:column;gap:0;}
   .contact-item{
     display:flex;flex-direction:column;gap:8px;padding:32px 0;
@@ -265,6 +308,7 @@
   a.contact-item:hover{padding-left:14px;}
   a.contact-item:hover strong{color:var(--gold);}
 
+
   /* ===== FOOTER ===== */
   footer{
     padding:50px 0;text-align:center;
@@ -272,12 +316,15 @@
   }
   footer .gold{color:var(--gold);}
 
+
   /* ===== RESPONSIVE ===== */
   @media (max-width:980px){
     .about-grid, .contact-grid{grid-template-columns:1fr;gap:50px;}
     .about-grid h2{position:static;}
     .project-row{grid-template-columns:1fr;gap:16px;}
     .skill-row{grid-template-columns:1fr;gap:14px;}
+    .cert-row{grid-template-columns:1fr;gap:12px;}
+    .cert-side{justify-self:start;text-align:left;}
     section{padding:110px 0;}
     .container{padding:0 28px;}
   }
@@ -303,6 +350,7 @@
 </style>
 </head>
 <body>
+
 
 <header class="site-header">
   <div class="header-container">
@@ -336,6 +384,7 @@
         <li><a href="#about" class="nav-link" data-i18n="nav.about">Hakkımda</a></li>
         <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Yetkinlikler</a></li>
         <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projeler</a></li>
+        <li><a href="#certificates" class="nav-link" data-i18n="nav.certificates">Sertifikalar</a></li>
         <li><a href="#contact" class="nav-link" data-i18n="nav.contact">İletişim</a></li>
       </ul>
       <div class="language-switcher">
@@ -349,8 +398,9 @@
   </div>
 </header>
 
+
 <!-- ===== HERO ===== -->
-<section class="hero">
+<section class="hero" id="home">
   <div class="container">
     <div class="hero-eyebrow reveal visible">
       <span class="rule"></span>
@@ -366,6 +416,7 @@
     </div>
   </div>
 </section>
+
 
 <!-- ===== ABOUT ===== -->
 <section class="about" id="about">
@@ -384,6 +435,7 @@
     </div>
   </div>
 </section>
+
 
 <!-- ===== SKILLS ===== -->
 <section class="skills" id="skills">
@@ -418,6 +470,7 @@
   </div>
 </section>
 
+
 <!-- ===== PROJECTS ===== -->
 <section class="projects" id="projects">
   <div class="container">
@@ -426,16 +479,18 @@
       <h2 data-i18n="projects.title">Seçili Çalışmalar</h2>
     </div>
 
+
     <div class="project-row reveal">
       <span class="project-index">01</span>
       <div>
-        <h3 data-i18n="projects.p1title">Konuşmayı Metne Çeviren Yazılım Prototipleri</h3>
+        <h3 data-i18n="projects.p1title">Tıbbi Acil Malzeme ve Kan Nakli İçin IoT Tabanlı Akıllı Soğuk Zincir Kapsülü</h3>
         <div class="project-tags">
-          <span>C</span><span>Vosk</span><span data-i18n="projects.p1tag3">Ses İşleme</span>
+          <span>TÜBİTAK 2209-A</span><span>IoT</span><span data-i18n="projects.p1tag3">Soğuk Zincir</span>
         </div>
       </div>
-      <p class="project-desc" data-i18n="projects.p1desc">C dili ve Vosk kütüphanesi temel alınarak geliştirilen, işitme engelli bireylerin günlük iletişimini kolaylaştırmayı hedefleyen, gerçek zamanlı konuşma tanıma prototipi.</p>
+      <p class="project-desc" data-i18n="projects.p1desc">TÜBİTAK 2209-A kapsamında geliştirilen, kan ürünleri ve tıbbi acil malzemelerin nakli sırasında sıcaklık ve ortam koşullarını IoT sensörleriyle gerçek zamanlı izleyerek soğuk zincir güvenliğini sağlayan akıllı kapsül sistemi.</p>
     </div>
+
 
     <div class="project-row reveal">
       <span class="project-index">02</span>
@@ -447,6 +502,7 @@
       </div>
       <p class="project-desc" data-i18n="projects.p2desc">HC-SR04 ultrasonik sensör, LDR ve TMP36 entegrasyonuyla donatılmış, Tinkercad ortamında simüle edilen akıllı mesafe algılama ve uyarı sistemi.</p>
     </div>
+
 
     <div class="project-row reveal">
       <span class="project-index">03</span>
@@ -460,6 +516,54 @@
     </div>
   </div>
 </section>
+
+
+<!-- ===== CERTIFICATES ===== -->
+<section class="certificates" id="certificates">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="certs.eyebrow">Sertifikalar</span>
+      <h2 data-i18n="certs.title">Eğitim &amp; Belgeler</h2>
+    </div>
+
+    <div class="cert-row reveal">
+      <span class="cert-index">01</span>
+      <div>
+        <span class="cert-meta" data-i18n="certs.c1meta">BTK Akademi · 07.03.2026 · Sertifika No: oJpSg46llj</span>
+        <h3 data-i18n="certs.c1title">Microsoft Excel Temelleri</h3>
+      </div>
+      <span class="cert-side" data-i18n="certs.c1type">Katılım Sertifikası</span>
+    </div>
+
+    <div class="cert-row reveal">
+      <span class="cert-index">02</span>
+      <div>
+        <span class="cert-meta" data-i18n="certs.c2meta">Savunma Sanayii Akademi · 13.03.2026</span>
+        <h3 data-i18n="certs.c2title">Kariyer ve Yetkinlik Buluşmaları - 3</h3>
+      </div>
+      <span class="cert-side" data-i18n="certs.c2type">Milli Yetkinlik Hamlesi · Katılım Belgesi</span>
+    </div>
+
+    <div class="cert-row reveal">
+      <span class="cert-index">03</span>
+      <div>
+        <span class="cert-meta" data-i18n="certs.c3meta">Udemy (Bilişim Dünyası) · 06.02.2026 · 17 Saat</span>
+        <h3 data-i18n="certs.c3title">Algoritma Geliştirme Eğitimi ve Programlamaya Giriş</h3>
+      </div>
+      <a class="cert-side cert-link" href="https://ude.my/UC-cc893588-bdf3-43b0-b610-c55024ce6f87" target="_blank" rel="noopener" data-i18n="certs.c3link">Sertifikayı Doğrula →</a>
+    </div>
+
+    <div class="cert-row reveal">
+      <span class="cert-index">04</span>
+      <div>
+        <span class="cert-meta" data-i18n="certs.c4meta">Savunma Sanayii Akademi · Kariyer Gelişim Modülü</span>
+        <h3 data-i18n="certs.c4title">Temel Hava Aracı Yapıları</h3>
+      </div>
+      <span class="cert-side" data-i18n="certs.c4type">Milli Yetkinlik Hamlesi · Katılım Belgesi</span>
+    </div>
+  </div>
+</section>
+
 
 <!-- ===== CONTACT ===== -->
 <section class="contact" id="contact">
@@ -503,9 +607,11 @@
   </div>
 </section>
 
+
 <footer>
   İbrahim Rezan <span class="gold">·</span> Electrical and Electronics Engineer <span class="gold">·</span> 2026
 </footer>
+
 
 <script>
   // ===== i18n =====
@@ -514,6 +620,7 @@
       "nav.about": "Hakkımda",
       "nav.skills": "Yetkinlikler",
       "nav.projects": "Projeler",
+      "nav.certificates": "Sertifikalar",
       "nav.contact": "İletişim",
       "hero.eyebrow": "Electrical and Electronics Engineer",
       "hero.title": "Geleceğin Teknolojilerini <em>Şekillendiren</em><br>Mühendislik Çözümleri.",
@@ -539,9 +646,9 @@
       "skills.item5": "Devre Tasarımı",
       "projects.eyebrow": "Projeler",
       "projects.title": "Seçili Çalışmalar",
-      "projects.p1title": "Konuşmayı Metne Çeviren Yazılım Prototipleri",
-      "projects.p1tag3": "Ses İşleme",
-      "projects.p1desc": "C dili ve Vosk kütüphanesi temel alınarak geliştirilen, işitme engelli bireylerin günlük iletişimini kolaylaştırmayı hedefleyen, gerçek zamanlı konuşma tanıma prototipi.",
+      "projects.p1title": "Tıbbi Acil Malzeme ve Kan Nakli İçin IoT Tabanlı Akıllı Soğuk Zincir Kapsülü",
+      "projects.p1tag3": "Soğuk Zincir",
+      "projects.p1desc": "TÜBİTAK 2209-A kapsamında geliştirilen, kan ürünleri ve tıbbi acil malzemelerin nakli sırasında sıcaklık ve ortam koşullarını IoT sensörleriyle gerçek zamanlı izleyerek soğuk zincir güvenliğini sağlayan akıllı kapsül sistemi.",
       "projects.p2title": "Arduino Tabanlı Akıllı Mesafe Alarm Sistemi",
       "projects.p2desc": "HC-SR04 ultrasonik sensör, LDR ve TMP36 entegrasyonuyla donatılmış, Tinkercad ortamında simüle edilen akıllı mesafe algılama ve uyarı sistemi.",
       "projects.p3title": "Teknoloji ve Ar-Ge Çalışmaları",
@@ -549,6 +656,20 @@
       "projects.p3tag2": "Araştırma",
       "projects.p3tag3": "Ürün Geliştirme",
       "projects.p3desc": "Teknoloji zirveleri, araştırma programları ve yetkinlik geliştirme kampları kapsamında yürütülen, küresel ürün geliştirme süreçlerine odaklanan akademik ve vizyoner çalışmalar.",
+      "certs.eyebrow": "Sertifikalar",
+      "certs.title": "Eğitim &amp; Belgeler",
+      "certs.c1meta": "BTK Akademi · 07.03.2026 · Sertifika No: oJpSg46llj",
+      "certs.c1title": "Microsoft Excel Temelleri",
+      "certs.c1type": "Katılım Sertifikası",
+      "certs.c2meta": "Savunma Sanayii Akademi · 13.03.2026",
+      "certs.c2title": "Kariyer ve Yetkinlik Buluşmaları - 3",
+      "certs.c2type": "Milli Yetkinlik Hamlesi · Katılım Belgesi",
+      "certs.c3meta": "Udemy (Bilişim Dünyası) · 06.02.2026 · 17 Saat",
+      "certs.c3title": "Algoritma Geliştirme Eğitimi ve Programlamaya Giriş",
+      "certs.c3link": "Sertifikayı Doğrula →",
+      "certs.c4meta": "Savunma Sanayii Akademi · Kariyer Gelişim Modülü",
+      "certs.c4title": "Temel Hava Aracı Yapıları",
+      "certs.c4type": "Milli Yetkinlik Hamlesi · Katılım Belgesi",
       "contact.eyebrow": "İletişim",
       "contact.title": "Birlikte Çalışalım",
       "contact.name": "Ad Soyad",
@@ -563,6 +684,7 @@
       "nav.about": "About",
       "nav.skills": "Skills",
       "nav.projects": "Projects",
+      "nav.certificates": "Certificates",
       "nav.contact": "Contact",
       "hero.eyebrow": "Electrical and Electronics Engineer",
       "hero.title": "Engineering Solutions <em>Shaping</em><br>the Technologies of Tomorrow.",
@@ -588,9 +710,9 @@
       "skills.item5": "Circuit Design",
       "projects.eyebrow": "Projects",
       "projects.title": "Selected Work",
-      "projects.p1title": "Speech-to-Text Software Prototypes",
-      "projects.p1tag3": "Audio Processing",
-      "projects.p1desc": "A real-time speech recognition prototype built with the C language and the Vosk library, aimed at easing daily communication for the hearing impaired.",
+      "projects.p1title": "IoT-Based Smart Cold-Chain Capsule for Blood &amp; Medical Transport",
+      "projects.p1tag3": "Cold Chain",
+      "projects.p1desc": "A smart capsule system developed under TÜBİTAK 2209-A that monitors temperature and environmental conditions in real time via IoT sensors to safeguard cold-chain integrity during blood and emergency medical transport.",
       "projects.p2title": "Arduino-Based Smart Distance Alarm System",
       "projects.p2desc": "A smart distance-detection and alert system simulated in Tinkercad, equipped with an HC-SR04 ultrasonic sensor, LDR and TMP36 integration.",
       "projects.p3title": "Technology &amp; R&amp;D Work",
@@ -598,6 +720,20 @@
       "projects.p3tag2": "Research",
       "projects.p3tag3": "Product Development",
       "projects.p3desc": "Academic and visionary work carried out within technology summits, research programs and skill-development camps, focused on global product development processes.",
+      "certs.eyebrow": "Certificates",
+      "certs.title": "Training &amp; Credentials",
+      "certs.c1meta": "BTK Academy · 07.03.2026 · Certificate No: oJpSg46llj",
+      "certs.c1title": "Microsoft Excel Fundamentals",
+      "certs.c1type": "Certificate of Participation",
+      "certs.c2meta": "Defense Industry Academy · 13.03.2026",
+      "certs.c2title": "Career and Competency Gatherings - 3",
+      "certs.c2type": "National Competency Initiative · Certificate",
+      "certs.c3meta": "Udemy (Bilişim Dünyası) · 06.02.2026 · 17 Hours",
+      "certs.c3title": "Algorithm Development &amp; Introduction to Programming",
+      "certs.c3link": "Verify Certificate →",
+      "certs.c4meta": "Defense Industry Academy · Career Development Module",
+      "certs.c4title": "Fundamentals of Aircraft Structures",
+      "certs.c4type": "National Competency Initiative · Certificate",
       "contact.eyebrow": "Contact",
       "contact.title": "Let's Work Together",
       "contact.name": "Full Name",
@@ -612,6 +748,7 @@
       "nav.about": "Über mich",
       "nav.skills": "Kompetenzen",
       "nav.projects": "Projekte",
+      "nav.certificates": "Zertifikate",
       "nav.contact": "Kontakt",
       "hero.eyebrow": "Elektro- und Elektronikingenieur",
       "hero.title": "Ingenieurlösungen, die <em>die Technologien</em><br>von morgen prägen.",
@@ -637,9 +774,9 @@
       "skills.item5": "Schaltungsdesign",
       "projects.eyebrow": "Projekte",
       "projects.title": "Ausgewählte Arbeiten",
-      "projects.p1title": "Sprache-zu-Text-Softwareprototypen",
-      "projects.p1tag3": "Audioverarbeitung",
-      "projects.p1desc": "Ein Echtzeit-Spracherkennungsprototyp, entwickelt mit der Programmiersprache C und der Vosk-Bibliothek, zur Erleichterung der täglichen Kommunikation für Hörgeschädigte.",
+      "projects.p1title": "IoT-basierte intelligente Kühlkettenkapsel für Blut- &amp; Medizintransporte",
+      "projects.p1tag3": "Kühlkette",
+      "projects.p1desc": "Ein im Rahmen von TÜBİTAK 2209-A entwickeltes intelligentes Kapselsystem, das Temperatur- und Umgebungsbedingungen mittels IoT-Sensoren in Echtzeit überwacht, um die Kühlkette beim Transport von Blut- und medizinischen Notfallgütern zu sichern.",
       "projects.p2title": "Arduino-basiertes intelligentes Abstandsalarmsystem",
       "projects.p2desc": "Ein in Tinkercad simuliertes intelligentes Abstandserkennungs- und Warnsystem, ausgestattet mit einem HC-SR04-Ultraschallsensor sowie LDR- und TMP36-Integration.",
       "projects.p3title": "Technologie- &amp; F&amp;E-Arbeiten",
@@ -647,6 +784,20 @@
       "projects.p3tag2": "Forschung",
       "projects.p3tag3": "Produktentwicklung",
       "projects.p3desc": "Akademische und visionäre Arbeiten im Rahmen von Technologiegipfeln, Forschungsprogrammen und Kompetenz-Camps mit Fokus auf globale Produktentwicklungsprozesse.",
+      "certs.eyebrow": "Zertifikate",
+      "certs.title": "Weiterbildung &amp; Nachweise",
+      "certs.c1meta": "BTK Akademie · 07.03.2026 · Zertifikatsnr.: oJpSg46llj",
+      "certs.c1title": "Grundlagen von Microsoft Excel",
+      "certs.c1type": "Teilnahmezertifikat",
+      "certs.c2meta": "Akademie der Verteidigungsindustrie · 13.03.2026",
+      "certs.c2title": "Karriere- und Kompetenztreffen - 3",
+      "certs.c2type": "Nationale Kompetenzinitiative · Zertifikat",
+      "certs.c3meta": "Udemy (Bilişim Dünyası) · 06.02.2026 · 17 Stunden",
+      "certs.c3title": "Algorithmenentwicklung &amp; Einführung in die Programmierung",
+      "certs.c3link": "Zertifikat prüfen →",
+      "certs.c4meta": "Akademie der Verteidigungsindustrie · Karriereentwicklungsmodul",
+      "certs.c4title": "Grundlagen der Luftfahrzeugstrukturen",
+      "certs.c4type": "Nationale Kompetenzinitiative · Zertifikat",
       "contact.eyebrow": "Kontakt",
       "contact.title": "Lassen Sie uns zusammenarbeiten",
       "contact.name": "Vor- und Nachname",
@@ -658,6 +809,7 @@
       "form.success": "Ihre Nachricht wurde gesendet. Ich melde mich in Kürze bei Ihnen."
     }
   };
+
 
   function applyLanguage(lang) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -674,15 +826,18 @@
     localStorage.setItem('site-lang', lang);
   }
 
+
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       applyLanguage(btn.getAttribute('data-lang'));
     });
   });
 
+
   // Apply saved or default language on load
   const savedLang = localStorage.getItem('site-lang') || 'tr';
   applyLanguage(savedLang);
+
 
   // Hamburger menu
   const hamburger = document.getElementById('hamburger');
@@ -698,6 +853,7 @@
     });
   });
 
+
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries, obs) => {
@@ -710,6 +866,7 @@
   }, { threshold: 0.12, rootMargin: "0px 0px -80px 0px" });
   reveals.forEach(el => observer.observe(el));
 
+
   // Contact form (demo)
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
@@ -721,6 +878,7 @@
     setTimeout(() => status.textContent = "", 4000);
   });
 </script>
+
 
 </body>
 </html>
