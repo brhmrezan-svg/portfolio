@@ -595,7 +595,7 @@
           <textarea id="message" name="message" rows="4" required></textarea>
         </div>
         <button type="submit" class="submit-btn" data-i18n="contact.send">Gönder</button>
-        <span class="form-status" id="formStatus"></span>
+        <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
       </form>
       <div class="contact-info reveal">
         <a class="contact-item" href="mailto:brhmrezan@gmail.com" target="_blank">
@@ -686,7 +686,7 @@
       "contact.send": "Gönder",
       "contact.email": "E-posta",
       "contact.location": "Lokasyon",
-      "form.success": "Mesajınız iletildi. En kısa sürede dönüş yapılacaktır."
+      "form.openEmail": "E-posta uygulamanız açılacak. Açılmazsa mesajınızı brhmrezan@gmail.com adresine gönderin."
     },
     en: {
       "nav.about": "About",
@@ -750,7 +750,7 @@
       "contact.send": "Send",
       "contact.email": "Email",
       "contact.location": "Location",
-      "form.success": "Your message has been sent. I'll get back to you shortly."
+      "form.openEmail": "Your email app should open. If it doesn't, send your message to brhmrezan@gmail.com."
     },
     de: {
       "nav.about": "Über mich",
@@ -814,7 +814,7 @@
       "contact.send": "Senden",
       "contact.email": "E-Mail",
       "contact.location": "Standort",
-      "form.success": "Ihre Nachricht wurde gesendet. Ich melde mich in Kürze bei Ihnen."
+      "form.openEmail": "Ihre E-Mail-App sollte sich öffnen. Falls nicht, senden Sie Ihre Nachricht an brhmrezan@gmail.com."
     }
   };
 
@@ -875,15 +875,21 @@
   reveals.forEach(el => observer.observe(el));
 
 
-  // Contact form (demo)
+  // Open the visitor's email app with the form content; static hosting cannot send email itself.
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const lang = localStorage.getItem('site-lang') || 'tr';
-    status.textContent = translations[lang]['form.success'];
-    form.reset();
-    setTimeout(() => status.textContent = "", 4000);
+    const formData = new FormData(form);
+    const name = formData.get('name').trim();
+    const email = formData.get('email').trim();
+    const message = formData.get('message').trim();
+    const subject = `${translations[lang]['contact.title']} — ${name}`;
+    const body = `${translations[lang]['contact.name']}: ${name}\r\n${translations[lang]['contact.emailLabel']}: ${email}\r\n\r\n${translations[lang]['contact.message']}:\r\n${message}`;
+    const mailto = `mailto:brhmrezan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.textContent = translations[lang]['form.openEmail'];
+    window.location.href = mailto;
   });
 </script>
 
